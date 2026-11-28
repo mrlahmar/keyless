@@ -10,6 +10,7 @@ set -eu
 root=$(cd "$(dirname "$0")/.." && pwd)
 debs=$(cd "$1" && pwd)
 out=$2
+url=https://mrlahmar.github.io/keyless/apt
 keep=3
 pool=pool/main/k/keyless
 
@@ -45,6 +46,11 @@ for size in 48x48:48 64x64:64 64x64@2:128 128x128:128 128x128@2:256; do
     mkdir -p "$work/icons/$name"
     rsvg-convert -w "$px" -h "$px" "$root/assets/keyless.svg" -o "$work/icons/$name/keyless_keyless.png"
 done
+# Also served as plain files: Ubuntu's App Center shows only icons it can download by URL.
+for px in 128 256; do
+    rsvg-convert -w "$px" -h "$px" "$root/assets/keyless.svg" -o "$work/keyless-$px.png"
+    install -Dm644 "$work/keyless-$px.png" "$out/icons/keyless-$px.png"
+done
 
 for suite in stable testing; do
     dist="$out/dists/$suite"
@@ -65,7 +71,7 @@ for suite in stable testing; do
         rm -rf "$work/deb" && dpkg-deb -x "$newest" "$work/deb"
         appstreamcli convert --format=yaml \
             "$work/deb/usr/share/metainfo/io.github.mrlahmar.Keyless.metainfo.xml" "$work/meta.yml"
-        awk -v suite="$suite" '
+        awk -v suite="$suite" -v url="$url" '
             /^Version: / && !done_header { print; print "Origin: keyless-" suite; done_header = 1; next }
             /^ID: / {
                 print; print "Package: keyless"
@@ -79,6 +85,12 @@ for suite in stable testing; do
                     print "    width: " p[1]
                     print "    height: " p[1]
                     if (p[2] > 1) print "    scale: " p[2]
+                }
+                print "  remote:"
+                for (px = 128; px <= 256; px *= 2) {
+                    print "  - url: " url "/icons/keyless-" px ".png"
+                    print "    width: " px
+                    print "    height: " px
                 }
                 next
             }
