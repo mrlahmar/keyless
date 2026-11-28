@@ -5,6 +5,8 @@ and versions follow [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+## [0.2.0-rc.1] - 2026-11-28
+
 ### Added
 
 - Linux support, on X11 and Wayland: a `.deb` and an AppImage. The keyboard resumes on
@@ -47,5 +49,6 @@ and versions follow [Semantic Versioning](https://semver.org/).
 - Per-user installer and portable build.
 - A BETA tag and "(beta)" in the window title while the version is 0.x.
 
-[Unreleased]: https://github.com/mrlahmar/keyless/compare/v0.1.0...HEAD
+[Unreleased]: https://github.com/mrlahmar/keyless/compare/v0.2.0-rc.1...HEAD
+[0.2.0-rc.1]: https://github.com/mrlahmar/keyless/compare/v0.1.0...v0.2.0-rc.1
 [0.1.0]: https://github.com/mrlahmar/keyless/releases/tag/v0.1.0
