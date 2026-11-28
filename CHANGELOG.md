@@ -7,6 +7,8 @@ and versions follow [Semantic Versioning](https://semver.org/).
 
 ### Changed
 
+- License: the released app is now GPL-3.0, because it uses Slint under the GPL-3.0.
+  Keyless's own code stays MIT. The About page and the installer say so.
 - Linux: App Center, GNOME Software and KDE Discover show screenshots.
 
 ## [0.2.0] - 2026-11-28

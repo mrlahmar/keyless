@@ -31,7 +31,8 @@ OutputBaseFilename=Keyless-Setup-{#AppVersion}-x64
 SetupIconFile=..\..\assets\keyless.ico
 UninstallDisplayIcon={app}\keyless.exe
 UninstallDisplayName=Keyless
-LicenseFile={#SourceDir}\LICENSE
+; The app as shipped is GPL-3.0 because it uses Slint under GPL-3.0. Our code is MIT (LICENSE).
+LicenseFile={#SourceDir}\GPL-3.0.txt
 WizardStyle=modern
 Compression=lzma2/max
 SolidCompression=yes
@@ -45,7 +46,7 @@ Name: "desktopicon"; Description: "Create a desktop shortcut"; Flags: unchecked
 Source: "{#SourceDir}\keyless.exe"; DestDir: "{app}"; Flags: ignoreversion
 Source: "{#SourceDir}\LICENSE"; DestDir: "{app}"; Flags: ignoreversion
 Source: "{#SourceDir}\THIRD_PARTY_LICENSES.html"; DestDir: "{app}"; Flags: ignoreversion skipifsourcedoesntexist
-Source: "{#SourceDir}\LicenseRef-Slint-Royalty-free-2.0.md"; DestDir: "{app}"; Flags: ignoreversion
+Source: "{#SourceDir}\GPL-3.0.txt"; DestDir: "{app}"; Flags: ignoreversion
 Source: "{#SourceDir}\OFL-*.txt"; DestDir: "{app}"; Flags: ignoreversion
 
 [Icons]

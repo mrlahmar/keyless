@@ -234,8 +234,8 @@ msgstr "Mettre en pause pour essayer"
 msgid "Pause your keyboard. Keep your mouse."
 msgstr "Mettez le clavier en pause. Gardez la souris."
 
-msgid "VERSION {} · MIT LICENSE"
-msgstr "VERSION {} · LICENCE MIT"
+msgid "VERSION {} · GPL-3.0 LICENSE"
+msgstr "VERSION {} · LICENCE GPL-3.0"
 
 msgid "PRIVACY"
 msgstr "CONFIDENTIALITÉ"

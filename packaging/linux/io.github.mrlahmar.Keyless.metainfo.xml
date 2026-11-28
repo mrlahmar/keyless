@@ -4,7 +4,7 @@
 <component type="desktop-application">
   <id>io.github.mrlahmar.Keyless</id>
   <metadata_license>MIT</metadata_license>
-  <project_license>MIT</project_license>
+  <project_license>GPL-3.0-only</project_license>
   <name>Keyless</name>
   <summary>Pause the keyboard while the mouse keeps working</summary>
   <developer id="io.github.mrlahmar">

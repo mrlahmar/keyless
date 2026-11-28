@@ -101,4 +101,8 @@ To build the installer locally, install [Inno Setup 6](https://jrsoftware.org/is
 
 ## License
 
-Keyless is [MIT licensed](LICENSE).
+Keyless's own code is [MIT licensed](LICENSE). Keyless is built with
+[Slint](https://slint.dev), which it uses under the GPL-3.0, so the app as released
+(installer, zip, `.deb`, AppImage) is distributed under the
+[GPL-3.0](packaging/licenses/GPL-3.0.txt). Third-party licenses ship with the app and are
+listed on its About page.

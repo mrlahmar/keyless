@@ -234,8 +234,8 @@ msgstr "आज़माने के लिए रोकें"
 msgid "Pause your keyboard. Keep your mouse."
 msgstr "कीबोर्ड रोकें। माउस चालू रखें।"
 
-msgid "VERSION {} · MIT LICENSE"
-msgstr "संस्करण {} · MIT लाइसेंस"
+msgid "VERSION {} · GPL-3.0 LICENSE"
+msgstr "संस्करण {} · GPL-3.0 लाइसेंस"
 
 msgid "PRIVACY"
 msgstr "गोपनीयता"

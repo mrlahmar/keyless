@@ -234,8 +234,8 @@ msgstr "Jeda untuk mencoba"
 msgid "Pause your keyboard. Keep your mouse."
 msgstr "Jeda keyboard. Mouse tetap jalan."
 
-msgid "VERSION {} · MIT LICENSE"
-msgstr "VERSI {} · LISENSI MIT"
+msgid "VERSION {} · GPL-3.0 LICENSE"
+msgstr "VERSI {} · LISENSI GPL-3.0"
 
 msgid "PRIVACY"
 msgstr "PRIVASI"

@@ -234,8 +234,8 @@ msgstr "Поставить на паузу"
 msgid "Pause your keyboard. Keep your mouse."
 msgstr "Клавиатура на паузе, мышь работает."
 
-msgid "VERSION {} · MIT LICENSE"
-msgstr "ВЕРСИЯ {} · ЛИЦЕНЗИЯ MIT"
+msgid "VERSION {} · GPL-3.0 LICENSE"
+msgstr "ВЕРСИЯ {} · ЛИЦЕНЗИЯ GPL-3.0"
 
 msgid "PRIVACY"
 msgstr "КОНФИДЕНЦИАЛЬНОСТЬ"

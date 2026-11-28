@@ -234,8 +234,8 @@ msgstr "চেষ্টা করতে বিরতি দিন"
 msgid "Pause your keyboard. Keep your mouse."
 msgstr "কীবোর্ড থামান। মাউস চালু রাখুন।"
 
-msgid "VERSION {} · MIT LICENSE"
-msgstr "সংস্করণ {} · MIT লাইসেন্স"
+msgid "VERSION {} · GPL-3.0 LICENSE"
+msgstr "সংস্করণ {} · GPL-3.0 লাইসেন্স"
 
 msgid "PRIVACY"
 msgstr "গোপনীয়তা"

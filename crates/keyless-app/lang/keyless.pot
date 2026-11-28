@@ -413,7 +413,7 @@ msgid "Pause your keyboard. Keep your mouse."
 msgstr ""
 
 #: crates\keyless-app\ui\app.slint:899
-msgid "VERSION {} · MIT LICENSE"
+msgid "VERSION {} · GPL-3.0 LICENSE"
 msgstr ""
 
 #: crates\keyless-app\ui\app.slint:918

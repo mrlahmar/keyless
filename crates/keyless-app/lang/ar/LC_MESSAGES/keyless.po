@@ -234,8 +234,8 @@ msgstr "أوقف مؤقتًا للتجربة"
 msgid "Pause your keyboard. Keep your mouse."
 msgstr "أوقف لوحة المفاتيح مؤقتًا، واحتفظ بالفأرة."
 
-msgid "VERSION {} · MIT LICENSE"
-msgstr "الإصدار {} · رخصة MIT"
+msgid "VERSION {} · GPL-3.0 LICENSE"
+msgstr "الإصدار {} · رخصة GPL-3.0"
 
 msgid "PRIVACY"
 msgstr "الخصوصية"

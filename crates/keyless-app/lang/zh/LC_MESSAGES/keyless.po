@@ -234,8 +234,8 @@ msgstr "暂停试试"
 msgid "Pause your keyboard. Keep your mouse."
 msgstr "暂停键盘，鼠标照用。"
 
-msgid "VERSION {} · MIT LICENSE"
-msgstr "版本 {} · MIT 许可证"
+msgid "VERSION {} · GPL-3.0 LICENSE"
+msgstr "版本 {} · GPL-3.0 许可证"
 
 msgid "PRIVACY"
 msgstr "隐私"

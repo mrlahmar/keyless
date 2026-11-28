@@ -1,6 +1,6 @@
 # Licenses allowed in release binaries, in order of preference. Generates
-# THIRD_PARTY_LICENSES.html (see scripts/package.ps1). Slint is used under its
-# Royalty-free License 2.0 (attribution: AboutSlint on the About page).
+# THIRD_PARTY_LICENSES.html (see scripts/package.ps1). Slint is used under GPL-3.0, so
+# the app as shipped is GPL-3.0 (packaging/licenses/GPL-3.0.txt); Keyless's own code is MIT.
 accepted = [
     "MIT",
     "Apache-2.0",
@@ -12,7 +12,7 @@ accepted = [
     "Unlicense",
     "Zlib",
     "MPL-2.0",
-    "LicenseRef-Slint-Royalty-free-2.0",
+    "GPL-3.0-only",
 ]
 targets = ["x86_64-pc-windows-msvc", "x86_64-unknown-linux-gnu"]
 ignore-build-dependencies = true
