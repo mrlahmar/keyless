@@ -106,3 +106,15 @@ Keyless's own code is [MIT licensed](LICENSE). Keyless is built with
 (installer, zip, `.deb`, AppImage) is distributed under the
 [GPL-3.0](packaging/licenses/GPL-3.0.txt). Third-party licenses ship with the app and are
 listed on its About page.
+
+## Code signing policy
+
+Free code signing provided by [SignPath.io](https://about.signpath.io), certificate by
+[SignPath Foundation](https://signpath.org). Releases are built and signed by GitHub
+Actions from the tagged source.
+
+- Committers and reviewers: [mrlahmar](https://github.com/mrlahmar)
+- Approvers: [mrlahmar](https://github.com/mrlahmar)
+
+Privacy: this program will not transfer any information to other networked systems
+unless specifically requested by the user or the person installing or operating it.
