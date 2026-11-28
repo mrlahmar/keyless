@@ -23,6 +23,25 @@
     </ul>
   </description>
   <launchable type="desktop-id">keyless.desktop</launchable>
+  <!-- Served by the website (docs/screenshots/, see .github/workflows/pages.yml). -->
+  <screenshots>
+    <screenshot type="default">
+      <caption>Pause and resume the keyboard</caption>
+      <image type="source" width="880" height="680">https://mrlahmar.github.io/keyless/screenshots/control.png</image>
+    </screenshot>
+    <screenshot>
+      <caption>Set the shortcut by typing it or clicking keys</caption>
+      <image type="source" width="880" height="680">https://mrlahmar.github.io/keyless/screenshots/shortcut.png</image>
+    </screenshot>
+    <screenshot>
+      <caption>Optionally pause the mouse too</caption>
+      <image type="source" width="880" height="680">https://mrlahmar.github.io/keyless/screenshots/mouse.png</image>
+    </screenshot>
+    <screenshot>
+      <caption>Start at sign-in, appearance, language and the notification</caption>
+      <image type="source" width="880" height="680">https://mrlahmar.github.io/keyless/screenshots/settings.png</image>
+    </screenshot>
+  </screenshots>
   <provides>
     <id>keyless.desktop</id>
     <binary>keyless</binary>

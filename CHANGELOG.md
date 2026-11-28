@@ -5,6 +5,10 @@ and versions follow [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+### Changed
+
+- Linux: App Center, GNOME Software and KDE Discover show screenshots.
+
 ## [0.2.0] - 2026-11-28
 
 ### Added
