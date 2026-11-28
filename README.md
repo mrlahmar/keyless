@@ -26,19 +26,41 @@ It also helps when:
 
 ## Install
 
+### Windows
+
 Download the latest release from [Releases](https://github.com/mrlahmar/keyless/releases):
 
 - `Keyless-Setup-x.y.z-x64.exe`: installer, no administrator rights needed
 - `Keyless-x.y.z-x64-portable.zip`: a single `keyless.exe`, nothing to install
 
-Windows 10 (1809) or later, x64. Linux (x86_64, X11 or Wayland): an apt repository, a
-`.deb` and an AppImage, see [docs/LINUX.md](docs/LINUX.md). macOS is planned.
+Windows 10 (1809) or later, x64. Uninstall from Settings → Apps; for the portable build,
+delete the file.
 
 Keyless isn't code-signed yet, so Windows may show "Windows protected your PC" the first
 time. Click **More info**, then **Run anyway**.
 
+### Linux
+
+On Debian, Ubuntu, Linux Mint and others, add the Keyless repository once, then install.
+Updates come with your other system updates.
+
+```sh
+sudo wget -qO /usr/share/keyrings/keyless.asc https://mrlahmar.github.io/keyless/apt/keyless.asc &&
+  printf 'Types: deb\nURIs: https://mrlahmar.github.io/keyless/apt\nSuites: stable\nComponents: main\nSigned-By: /usr/share/keyrings/keyless.asc\n' | sudo tee /etc/apt/sources.list.d/keyless.sources >/dev/null
+sudo apt update && sudo apt install keyless
+```
+
+Or install the `.deb` from [Releases](https://github.com/mrlahmar/keyless/releases); it
+adds the repository for you. On other distros, use the AppImage. x86_64, X11 or Wayland.
+See [docs/LINUX.md](docs/LINUX.md) for the AppImage setup, test versions and what
+differs from Windows.
+
+macOS is planned.
+
+### Languages
+
 In English, 中文, हिन्दी, Español, العربية, Français, বাংলা, Português, Русский and Bahasa
-Indonesia. Keyless follows the Windows language; change it in Settings.
+Indonesia. Keyless follows the system language; change it in Settings.
 
 ## Use
 
