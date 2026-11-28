@@ -109,6 +109,9 @@ h2 { font-size: clamp(28px, 3.6vw, 36px); line-height: 1.15; margin: 0 0 16px; l
 .feat li { padding: 13px 0; border-bottom: 1px solid var(--line); color: var(--muted); }
 .feat li:first-child { border-top: 1px solid var(--line); }
 .feat li b { color: var(--text); font-weight: 500; }
+.linux p { color: var(--muted); margin: 0 0 14px; max-width: 64ch; }
+.linux pre { margin: 0 0 14px; padding: 16px 18px; border-radius: 14px; background: var(--raised); border: 1px solid var(--line); font: 700 13px/1.6 var(--mono); color: var(--text); overflow-x: auto; }
+.linux a { color: var(--signal-text); }
 .privacy { margin-top: 88px; padding: 32px; border-radius: 20px; background: var(--raised); border: 1px solid var(--line); display: grid; grid-template-columns: auto 1fr auto; gap: 24px; align-items: center; }
 .privacy img { width: 64px; }
 .privacy p { margin: 4px 0 0; color: var(--muted); }
@@ -164,9 +167,10 @@ footer .wrap { display: flex; gap: 20px; flex-wrap: wrap; justify-content: cente
 
   <div class="cta">
     <a class="btn primary" href="https://github.com/mrlahmar/keyless/releases/download/v0.1.0/Keyless-Setup-0.1.0-x64.exe">Download for Windows</a>
+    <a class="btn" href="#linux">Download for Linux</a>
     <a class="btn" href="https://github.com/mrlahmar/keyless">Source code</a>
   </div>
-  <p class="meta mono">Free · Open source · Windows 10 and 11</p>
+  <p class="meta mono">Free · Open source · Windows 10 and 11 · Linux</p>
 
   <section id="why" class="why">
     <div class="video"><iframe src="https://www.youtube-nocookie.com/embed/XZFvoE2tSNA" title="Why I built Keyless" loading="lazy" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div>
@@ -203,6 +207,16 @@ footer .wrap { display: flex; gap: 20px; flex-wrap: wrap; justify-content: cente
         <li><b>10 languages</b>, light and dark</li>
       </ul>
     </div>
+  </section>
+
+  <section id="linux" class="linux">
+    <span class="label mono">On Linux</span>
+    <h2>Install with apt</h2>
+    <p>On Debian, Ubuntu, Linux Mint and others, add the Keyless repository and install. Updates then come with your other system updates.</p>
+    <pre><code>sudo wget -qO /usr/share/keyrings/keyless.asc https://mrlahmar.github.io/keyless/apt/keyless.asc &amp;&amp;
+  printf 'Types: deb\nURIs: https://mrlahmar.github.io/keyless/apt\nSuites: stable\nComponents: main\nSigned-By: /usr/share/keyrings/keyless.asc\n' | sudo tee /etc/apt/sources.list.d/keyless.sources &gt;/dev/null
+sudo apt update &amp;&amp; sudo apt install keyless</code></pre>
+    <p>Other distros: download the AppImage from <a href="https://github.com/mrlahmar/keyless/releases">Releases</a>. It needs a one-time setup step, see <a href="https://github.com/mrlahmar/keyless/blob/main/docs/LINUX.md">Keyless on Linux</a>.</p>
   </section>
 
   <div class="privacy">

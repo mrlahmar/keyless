@@ -81,14 +81,19 @@ jobs:
 
       - name: Get appimagetool
         run: |
-          curl -fsSL -o /usr/local/bin/appimagetool https://github.com/AppImage/appimagetool/releases/download/continuous/appimagetool-x86_64.AppImage
+          # Pinned and checked, so a release always builds with the same tool.
+          curl -fsSL -o /usr/local/bin/appimagetool https://github.com/AppImage/appimagetool/releases/download/1.9.1/appimagetool-x86_64.AppImage
+          echo "ed4ce84f0d9caff66f50bcca6ff6f35aae54ce8135408b3fa33abfc3cb384eb0  /usr/local/bin/appimagetool" | sha256sum -c -
           chmod +x /usr/local/bin/appimagetool
           echo "APPIMAGETOOL=/usr/local/bin/appimagetool" >> "$GITHUB_ENV"
           # No FUSE in containers.
           echo "APPIMAGE_EXTRACT_AND_RUN=1" >> "$GITHUB_ENV"
 
       - name: Build and package
-        run: sh scripts/package-linux.sh
+        run: |
+          # Released packages must carry the apt repository's key, or they can't add it.
+          [ -f packaging/linux/keyless.asc ] || { echo "packaging/linux/keyless.asc is missing"; exit 1; }
+          sh scripts/package-linux.sh
 
       - uses: actions/attest-build-provenance@v4
         with:

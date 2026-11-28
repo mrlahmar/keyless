@@ -15,7 +15,8 @@ macOS comes later, so keep OS code out of the core and UI.
   windows, tray and blocker. Runs on the UI thread only.
 - `packaging/windows/keyless.iss`: Inno Setup installer. `scripts/package.ps1` builds
   everything that ships into `dist/`. On Linux, `scripts/package-linux.sh` builds the
-  `.deb` and AppImage from `packaging/linux/`. See `docs/LINUX.md`.
+  `.deb` and AppImage from `packaging/linux/`; `scripts/build-apt-repo.sh` builds the apt
+  repository that the Pages workflow publishes. See `docs/LINUX.md`.
 - `site/index.html`: the project website, one page, no framework. `.github/workflows/pages.yml`
   publishes it to GitHub Pages with the fonts, icon and demo GIFs copied in from the repo.
 

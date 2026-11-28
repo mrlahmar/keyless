@@ -5,12 +5,32 @@ below the display server.
 
 ## Install
 
-Download from [Releases](https://github.com/mrlahmar/keyless/releases):
+### Debian, Ubuntu, Linux Mint, Pop!_OS and others
 
-- `keyless_x.y.z_amd64.deb`: Debian, Ubuntu, Linux Mint, Pop!_OS, elementary OS and
-  others. `sudo apt install ./keyless_x.y.z_amd64.deb`. Ready to use right away.
-- `Keyless-x.y.z-x86_64.AppImage`: any distro. Make it executable and run it. It needs
-  the udev rule below once.
+Add the Keyless apt repository, then install:
+
+```sh
+sudo wget -qO /usr/share/keyrings/keyless.asc https://mrlahmar.github.io/keyless/apt/keyless.asc &&
+  printf 'Types: deb\nURIs: https://mrlahmar.github.io/keyless/apt\nSuites: stable\nComponents: main\nSigned-By: /usr/share/keyrings/keyless.asc\n' | sudo tee /etc/apt/sources.list.d/keyless.sources >/dev/null
+sudo apt update && sudo apt install keyless
+```
+
+Updates then come with your other system updates. Ready to use right away.
+
+Or download `keyless_x.y.z_amd64.deb` from
+[Releases](https://github.com/mrlahmar/keyless/releases) and run
+`sudo apt install ./keyless_x.y.z_amd64.deb`. It adds the same repository, so you get
+updates either way. Uninstalling Keyless removes the repository too.
+
+To get release candidates as well, change `Suites: stable` to `Suites: testing` in
+`/etc/apt/sources.list.d/keyless.sources`. Installing a release candidate `.deb` does
+that for you.
+
+### Any distro
+
+Download `Keyless-x.y.z-x86_64.AppImage` from
+[Releases](https://github.com/mrlahmar/keyless/releases), make it executable and run it.
+It needs the udev rule below once.
 
 Needs x86_64, glibc 2.36 or newer (Debian 12, Ubuntu 22.10, Fedora 37 and newer), and
 systemd (for the udev rule and for resuming on screen lock and sleep).
@@ -103,6 +123,19 @@ sh scripts/package-linux.sh
 The packages include AppStream metadata for software centers, from
 `packaging/linux/io.github.mrlahmar.Keyless.metainfo.xml`. The script adds one release
 per version in `CHANGELOG.md` and checks the result with `appstreamcli`, if installed.
+
+### The apt repository
+
+The Pages workflow builds the repository into `/apt` of the website on every deploy and
+after every release (`scripts/build-apt-repo.sh`). It downloads the `.deb` files from
+GitHub Releases and keeps the newest 3 per channel: `stable` gets final releases,
+`testing` every release. It also publishes AppStream data, so software centers show the
+full app page.
+
+It is signed with a key whose public half is `packaging/linux/keyless.asc`. The private
+half is only in the `APT_SIGNING_KEY` secret and in the maintainer's offline backup. The
+repository is built once `keyless.asc` exists; from then on, a missing secret fails the
+deploy instead of removing the repository.
 
 ## Test checklist
 
