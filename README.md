@@ -5,6 +5,13 @@
 Pause your keyboard so you can touch it without typing anything: rest your hands, lean
 across it, put something on it, or clean it. Your mouse keeps working.
 
+<p>
+  <a href="https://mrlahmar.github.io/keyless/get/windows/"><img src="https://mrlahmar.github.io/keyless/buttons/windows.svg" alt="Download for Windows" height="56"></a>
+  <a href="https://mrlahmar.github.io/keyless/get/linux/"><img src="https://mrlahmar.github.io/keyless/buttons/linux.svg" alt="Download for Linux (.deb)" height="56"></a>
+</p>
+
+Other systems, the portable build and every way to install: [mrlahmar.github.io/keyless/download](https://mrlahmar.github.io/keyless/download/).
+
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/demo-dark.gif">
   <img src="docs/demo-light.gif" alt="Keyless window and tray panel: pausing and resuming the keyboard" width="800">
@@ -16,7 +23,7 @@ I have a physical disability. To reach something on the far side of my desk, I o
 have to rest my hand or arm on the keyboard, and it types whatever is under it. Keyless
 lets me lean on the keyboard and keep using the mouse.
 
-▶ [Watch why I built it](https://youtu.be/XZFvoE2tSNA) (YouTube)
+▶ [Watch why I built it and how it works](https://youtu.be/CE2YX23Y_-0) (YouTube)
 
 It also helps when:
 
@@ -26,9 +33,11 @@ It also helps when:
 
 ## Install
 
+The buttons above always download the newest version. The details:
+
 ### Windows
 
-Download the latest release from [Releases](https://github.com/mrlahmar/keyless/releases):
+From the [download page](https://mrlahmar.github.io/keyless/download/) or [Releases](https://github.com/mrlahmar/keyless/releases):
 
 - `Keyless-Setup-x.y.z-x64.exe`: installer, no administrator rights needed
 - `Keyless-x.y.z-x64-portable.zip`: a single `keyless.exe`, nothing to install
