@@ -4,7 +4,7 @@
 use keyless_core::{MouseBlock, Shortcut};
 use raw_window_handle::RawWindowHandle;
 
-use crate::{Anchor, BlockerEvent, BlockerOptions, Error, PopupKind};
+use crate::{Anchor, BlockerEvent, BlockerOptions, Error, PopupKind, UpdateChannel};
 
 pub struct Blocker(());
 
@@ -101,5 +101,16 @@ pub mod desktop {
     }
     pub fn fit(_spot: (i32, i32), _logical_size: (f32, f32)) -> Option<(i32, i32)> {
         None
+    }
+}
+
+pub mod update {
+    use super::*;
+
+    pub fn channel() -> UpdateChannel {
+        UpdateChannel::DownloadPage
+    }
+    pub fn download(_url: &str, _user_agent: &str) -> Result<Vec<u8>, Error> {
+        Err(Error::Unsupported)
     }
 }

@@ -240,8 +240,8 @@ msgstr "সংস্করণ {} · GPL-3.0 লাইসেন্স"
 msgid "PRIVACY"
 msgstr "গোপনীয়তা"
 
-msgid "Keyless looks at each key only to decide whether to block it. Nothing is recorded, stored or sent. No network, no telemetry."
-msgstr "Keyless প্রতিটি কী শুধু দেখে সেটি আটকাবে কি না ঠিক করতে। কিছুই রেকর্ড, সংরক্ষণ বা পাঠানো হয় না। কোনো নেটওয়ার্ক নেই, কোনো টেলিমেট্রি নেই।"
+msgid "Keyless looks at each key only to decide whether to block it. Nothing is recorded, stored or sent. No telemetry, and no network unless you check for updates."
+msgstr "Keyless প্রতিটি কী শুধু দেখে সেটি আটকাবে কি না ঠিক করতে। কিছুই রেকর্ড, সংরক্ষণ বা পাঠানো হয় না। কোনো টেলিমেট্রি নেই, আর আপডেট না খুঁজলে কোনো নেটওয়ার্কও নেই।"
 
 msgid "GOOD TO KNOW"
 msgstr "জেনে রাখুন"
@@ -496,3 +496,57 @@ msgstr "বিজ্ঞপ্তি বন্ধ অবস্থায় মা
 #: crates\keyless-app\ui\app.slint
 msgid "Turn it off"
 msgstr "বন্ধ করুন"
+
+msgid "Updates come with your system updates."
+msgstr "আপডেট আপনার সিস্টেম আপডেটের সাথে আসে।"
+
+msgid "Open download page"
+msgstr "ডাউনলোড পেজ খুলুন"
+
+msgid "Check for updates"
+msgstr "আপডেট খুঁজুন"
+
+msgid "Checking…"
+msgstr "খোঁজা হচ্ছে…"
+
+msgid "You have the latest version."
+msgstr "আপনার কাছে সর্বশেষ সংস্করণ আছে।"
+
+msgid "Couldn't reach GitHub. Try again later."
+msgstr "GitHub-এ পৌঁছানো যায়নি। পরে আবার চেষ্টা করুন।"
+
+msgid "Check for updates?"
+msgstr "আপডেট খুঁজবেন?"
+
+msgid "The update didn't install"
+msgstr "আপডেট ইনস্টল হয়নি"
+
+msgid "Keyless {} is available"
+msgstr "Keyless {} পাওয়া যাচ্ছে"
+
+msgid "Keyless asks GitHub for the latest version. Nothing about you or your keystrokes is sent. GitHub sees your IP address, as with any website. Keyless never checks on its own."
+msgstr "Keyless GitHub-এর কাছে সর্বশেষ সংস্করণ জানতে চায়। আপনার বা আপনার কী চাপার বিষয়ে কিছুই পাঠানো হয় না। যেকোনো ওয়েবসাইটের মতোই GitHub আপনার IP ঠিকানা দেখতে পায়। Keyless কখনো নিজে থেকে খোঁজে না।"
+
+msgid "The download failed or didn't match its published checksum, so nothing was installed. You can download it yourself instead."
+msgstr "ডাউনলোড ব্যর্থ হয়েছে বা প্রকাশিত চেকসামের সাথে মেলেনি, তাই কিছুই ইনস্টল হয়নি। আপনি নিজে ডাউনলোড করতে পারেন।"
+
+msgid "You have {}."
+msgstr "আপনার কাছে সংস্করণ {} আছে।"
+
+msgid "WHAT'S NEW"
+msgstr "নতুন যা আছে"
+
+msgid "Downloading and checking the update…"
+msgstr "আপডেট ডাউনলোড ও যাচাই করা হচ্ছে…"
+
+msgid "Keyless closes, installs the update and opens again."
+msgstr "Keyless বন্ধ হবে, আপডেট ইনস্টল করবে এবং আবার খুলবে।"
+
+msgid "Later"
+msgstr "পরে"
+
+msgid "Check"
+msgstr "খুঁজুন"
+
+msgid "Update"
+msgstr "আপডেট করুন"

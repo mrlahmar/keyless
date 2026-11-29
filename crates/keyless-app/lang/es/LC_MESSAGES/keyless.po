@@ -240,8 +240,8 @@ msgstr "VERSIÓN {} · LICENCIA GPL-3.0"
 msgid "PRIVACY"
 msgstr "PRIVACIDAD"
 
-msgid "Keyless looks at each key only to decide whether to block it. Nothing is recorded, stored or sent. No network, no telemetry."
-msgstr "Keyless mira cada tecla solo para decidir si la bloquea. No se graba, guarda ni envía nada. Sin red, sin telemetría."
+msgid "Keyless looks at each key only to decide whether to block it. Nothing is recorded, stored or sent. No telemetry, and no network unless you check for updates."
+msgstr "Keyless mira cada tecla solo para decidir si la bloquea. No se graba, guarda ni envía nada. Sin telemetría, y sin red salvo que busques actualizaciones."
 
 msgid "GOOD TO KNOW"
 msgstr "CONVIENE SABER"
@@ -496,3 +496,57 @@ msgstr "¿Pausar el ratón con la notificación desactivada?"
 #: crates\keyless-app\ui\app.slint
 msgid "Turn it off"
 msgstr "Desactivarla"
+
+msgid "Updates come with your system updates."
+msgstr "Las actualizaciones llegan con las del sistema."
+
+msgid "Open download page"
+msgstr "Abrir la página de descarga"
+
+msgid "Check for updates"
+msgstr "Buscar actualizaciones"
+
+msgid "Checking…"
+msgstr "Comprobando…"
+
+msgid "You have the latest version."
+msgstr "Tienes la versión más reciente."
+
+msgid "Couldn't reach GitHub. Try again later."
+msgstr "No se pudo conectar con GitHub. Inténtalo más tarde."
+
+msgid "Check for updates?"
+msgstr "¿Buscar actualizaciones?"
+
+msgid "The update didn't install"
+msgstr "No se instaló la actualización"
+
+msgid "Keyless {} is available"
+msgstr "Keyless {} está disponible"
+
+msgid "Keyless asks GitHub for the latest version. Nothing about you or your keystrokes is sent. GitHub sees your IP address, as with any website. Keyless never checks on its own."
+msgstr "Keyless pregunta a GitHub cuál es la última versión. No se envía nada sobre ti ni sobre lo que escribes. GitHub ve tu dirección IP, como cualquier sitio web. Keyless nunca lo comprueba por su cuenta."
+
+msgid "The download failed or didn't match its published checksum, so nothing was installed. You can download it yourself instead."
+msgstr "La descarga falló o no coincidía con su suma de verificación publicada, así que no se instaló nada. Puedes descargarla manualmente."
+
+msgid "You have {}."
+msgstr "Tienes la versión {}."
+
+msgid "WHAT'S NEW"
+msgstr "NOVEDADES"
+
+msgid "Downloading and checking the update…"
+msgstr "Descargando y comprobando la actualización…"
+
+msgid "Keyless closes, installs the update and opens again."
+msgstr "Keyless se cierra, instala la actualización y se vuelve a abrir."
+
+msgid "Later"
+msgstr "Más tarde"
+
+msgid "Check"
+msgstr "Buscar"
+
+msgid "Update"
+msgstr "Actualizar"

@@ -6,6 +6,7 @@ pub mod autostart;
 pub mod desktop;
 pub mod instance;
 pub mod layout;
+pub mod update;
 
 pub use blocker::Blocker;
 

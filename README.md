@@ -77,7 +77,8 @@ always starts with the keyboard on.
 ## Privacy
 
 Keyless reads key events only to decide whether to block them. It never records, stores
-or sends keystrokes, and it makes no network connections. See [SECURITY.md](SECURITY.md).
+or sends keystrokes. It goes online only when you click "Check for updates" on the About
+page, and then only to ask GitHub for the latest version. See [SECURITY.md](SECURITY.md).
 
 ## Limits
 

@@ -65,6 +65,9 @@ pub struct Settings {
     pub appearance: Appearance,
     /// UI language code such as "fr". `None` follows the operating system.
     pub language: Option<String>,
+    /// The user read what "Check for updates" sends and agreed. Until then, the first
+    /// check asks first.
+    pub update_check_allowed: bool,
 }
 
 impl Default for Settings {
@@ -79,6 +82,7 @@ impl Default for Settings {
             auto_resume_minutes: 0,
             appearance: Appearance::System,
             language: None,
+            update_check_allowed: false,
         }
     }
 }
@@ -96,6 +100,7 @@ struct File {
     auto_resume_minutes: Option<u32>,
     appearance: Option<toml::Value>,
     language: Option<String>,
+    update_check_allowed: Option<bool>,
 }
 
 impl Settings {
@@ -115,6 +120,7 @@ impl Settings {
                 .unwrap_or(d.auto_resume_minutes),
             appearance: file.appearance.and_then(|v| v.try_into().ok()).unwrap_or(d.appearance),
             language: file.language.filter(|code| is_language_code(code)),
+            update_check_allowed: file.update_check_allowed.unwrap_or(d.update_check_allowed),
         }
     }
 
@@ -129,6 +135,7 @@ impl Settings {
             auto_resume_minutes: Some(self.auto_resume_minutes),
             appearance: toml::Value::try_from(self.appearance).ok(),
             language: self.language.clone(),
+            update_check_allowed: Some(self.update_check_allowed),
         };
         toml::to_string(&file).expect("settings always serialize")
     }
@@ -176,6 +183,7 @@ mod tests {
             auto_resume_minutes: 15,
             appearance: Appearance::Dark,
             language: Some("ar".into()),
+            update_check_allowed: true,
         };
         assert_eq!(Settings::from_toml(&settings.to_toml()), settings);
     }

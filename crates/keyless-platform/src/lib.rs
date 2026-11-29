@@ -16,6 +16,8 @@
 //!   `true` and the window draws its own.
 //! - [`notice`]: "Keyboard paused" as a system notification, where that works better than
 //!   the paused tag. `Notice::start` returns `None` where the app shows the tag.
+//! - [`update`]: how this copy was installed ([`UpdateChannel`]), and downloading over
+//!   HTTPS where Keyless checks for updates itself. Only used when the user asks.
 //!
 //! To port Keyless to another OS, add a module that provides these items and select it
 //! below. The UI never calls OS APIs directly.
@@ -86,6 +88,20 @@ pub enum Anchor {
     Pointer,
     /// Centered along one edge of the work area that contains the pointer.
     Edge(Edge),
+}
+
+/// How this copy of Keyless gets new versions.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum UpdateChannel {
+    /// Installed by the Windows installer: Keyless can check, download and install.
+    Installer,
+    /// A copy that runs where it is (portable zip, a build from source): Keyless can
+    /// check, and the user downloads the new version.
+    Portable,
+    /// Installed by the system's package manager, which brings updates (Linux `.deb`).
+    SystemPackages,
+    /// Keyless can't check here; the user gets new versions from the download page.
+    DownloadPage,
 }
 
 /// How a popup window behaves.

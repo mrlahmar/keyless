@@ -5,6 +5,19 @@ and versions follow [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+### Added
+
+- Check for updates, on the About page. Keyless asks GitHub for the latest version only
+  when you click it, and asks before the first check. It shows what changed in every
+  newer version. Installed copies on Windows update with one click: Keyless downloads
+  the installer, checks it against the release's checksums, installs it and opens again.
+  The portable version opens the download page. On Linux, the `.deb` keeps getting
+  updates from the system, and the AppImage opens the download page.
+
+### Changed
+
+- Privacy: "no network" now reads "no network unless you check for updates".
+
 ## [0.2.1] - 2026-11-28
 
 ### Changed

@@ -240,8 +240,8 @@ msgstr "संस्करण {} · GPL-3.0 लाइसेंस"
 msgid "PRIVACY"
 msgstr "गोपनीयता"
 
-msgid "Keyless looks at each key only to decide whether to block it. Nothing is recorded, stored or sent. No network, no telemetry."
-msgstr "Keyless हर कुंजी को सिर्फ़ यह तय करने के लिए देखता है कि उसे रोकना है या नहीं। कुछ भी रिकॉर्ड, सहेजा या भेजा नहीं जाता। कोई नेटवर्क नहीं, कोई टेलीमेट्री नहीं।"
+msgid "Keyless looks at each key only to decide whether to block it. Nothing is recorded, stored or sent. No telemetry, and no network unless you check for updates."
+msgstr "Keyless हर कुंजी को सिर्फ़ यह तय करने के लिए देखता है कि उसे रोकना है या नहीं। कुछ भी रिकॉर्ड, सहेजा या भेजा नहीं जाता। कोई टेलीमेट्री नहीं, और जब तक आप अपडेट न जाँचें, कोई नेटवर्क नहीं।"
 
 msgid "GOOD TO KNOW"
 msgstr "जानने योग्य"
@@ -496,3 +496,57 @@ msgstr "सूचना बंद होने पर माउस भी रो
 #: crates\keyless-app\ui\app.slint
 msgid "Turn it off"
 msgstr "बंद करें"
+
+msgid "Updates come with your system updates."
+msgstr "अपडेट आपके सिस्टम अपडेट के साथ आते हैं।"
+
+msgid "Open download page"
+msgstr "डाउनलोड पेज खोलें"
+
+msgid "Check for updates"
+msgstr "अपडेट जाँचें"
+
+msgid "Checking…"
+msgstr "जाँच हो रही है…"
+
+msgid "You have the latest version."
+msgstr "आपके पास नवीनतम संस्करण है।"
+
+msgid "Couldn't reach GitHub. Try again later."
+msgstr "GitHub से संपर्क नहीं हो सका। बाद में फिर से कोशिश करें।"
+
+msgid "Check for updates?"
+msgstr "अपडेट जाँचें?"
+
+msgid "The update didn't install"
+msgstr "अपडेट इंस्टॉल नहीं हुआ"
+
+msgid "Keyless {} is available"
+msgstr "Keyless {} उपलब्ध है"
+
+msgid "Keyless asks GitHub for the latest version. Nothing about you or your keystrokes is sent. GitHub sees your IP address, as with any website. Keyless never checks on its own."
+msgstr "Keyless GitHub से नवीनतम संस्करण पूछता है। आपके या आपके कीस्ट्रोक के बारे में कुछ भी नहीं भेजा जाता। किसी भी वेबसाइट की तरह, GitHub आपका IP पता देखता है। Keyless कभी अपने आप जाँच नहीं करता।"
+
+msgid "The download failed or didn't match its published checksum, so nothing was installed. You can download it yourself instead."
+msgstr "डाउनलोड विफल रहा या प्रकाशित चेकसम से मेल नहीं खाया, इसलिए कुछ भी इंस्टॉल नहीं हुआ। आप इसे खुद डाउनलोड कर सकते हैं।"
+
+msgid "You have {}."
+msgstr "आपके पास संस्करण {} है।"
+
+msgid "WHAT'S NEW"
+msgstr "क्या नया है"
+
+msgid "Downloading and checking the update…"
+msgstr "अपडेट डाउनलोड और जाँचा जा रहा है…"
+
+msgid "Keyless closes, installs the update and opens again."
+msgstr "Keyless बंद होगा, अपडेट इंस्टॉल करेगा और फिर से खुलेगा।"
+
+msgid "Later"
+msgstr "बाद में"
+
+msgid "Check"
+msgstr "जाँचें"
+
+msgid "Update"
+msgstr "अपडेट करें"

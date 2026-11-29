@@ -6,12 +6,13 @@ use std::path::PathBuf;
 use std::rc::Rc;
 use std::time::{Duration, Instant};
 
+use keyless_core::update as updates;
 use keyless_core::{
     AUTO_RESUME_CHOICES, Appearance, Capture, Edge, Modifiers, MouseBlock, Settings, Shortcut,
 };
 use keyless_platform::{
-    Anchor, Blocker, BlockerEvent, BlockerOptions, Error, PopupKind, autostart, desktop, instance, layout,
-    notice::Notice,
+    Anchor, Blocker, BlockerEvent, BlockerOptions, Error, PopupKind, UpdateChannel, autostart, desktop,
+    instance, layout, notice::Notice, update,
 };
 use slint::winit_030::winit::event::{StartCause, WindowEvent};
 use slint::winit_030::winit::event_loop::{ActiveEventLoop, DeviceEvents};
@@ -28,6 +29,7 @@ const RECORDING_TIMEOUT: Duration = Duration::from_secs(30);
 /// notice when the layout changes in another app, the taskbar or Win+Space.
 const LAYOUT_CHECK: Duration = Duration::from_millis(250);
 const REPOSITORY: &str = env!("CARGO_PKG_REPOSITORY");
+const VERSION: &str = env!("CARGO_PKG_VERSION");
 
 /// Main window tabs, as numbered in `AppState.page`.
 const PAGE_CONTROL: i32 = 0;
@@ -125,6 +127,9 @@ struct App {
     shown_layout: Cell<Option<usize>>,
     panel_visible: Cell<bool>,
     panel_closed_at: Cell<Option<Instant>>,
+    update_channel: UpdateChannel,
+    /// The update found by the last check.
+    update: RefCell<Option<updates::Update>>,
 }
 
 impl App {
@@ -163,6 +168,8 @@ impl App {
             shown_layout: Cell::new(None),
             panel_visible: Cell::new(false),
             panel_closed_at: Cell::new(None),
+            update_channel: update::channel(),
+            update: RefCell::new(None),
         });
 
         let shortcut = app.settings.borrow().shortcut;
@@ -245,6 +252,10 @@ impl App {
             state.on_move_window(|| with_app(|app| move_window(app, |app| app.main.window())));
             state.on_minimize_window(|| post(|app| app.with_main_winit(|w| w.set_minimized(true))));
             state.on_close_window(|| post(App::close_main));
+            state.on_check_updates(|| post(App::check_updates));
+            state.on_allow_update_check(|| post(App::allow_update_check));
+            state.on_install_update(|| post(App::install_update));
+            state.on_open_update_page(|| post(App::open_update_page));
         });
 
         self.main.window().on_close_requested(|| {
@@ -359,6 +370,12 @@ impl App {
         let start_at_login = autostart::is_enabled();
         let mouse_index = MouseBlock::ALL.iter().position(|&b| b == settings.mouse_block).unwrap_or(0);
         let mouse_blocks = self.mouse_block() != MouseBlock::Off;
+        let update_channel = match self.update_channel {
+            UpdateChannel::Installer => 0,
+            UpdateChannel::Portable => 1,
+            UpdateChannel::SystemPackages => 2,
+            UpdateChannel::DownloadPage => 3,
+        };
         self.for_each_window(|_, state| {
             state.set_paused(paused);
             state.set_shortcut_text(parts.join(" + ").into());
@@ -384,8 +401,9 @@ impl App {
             state.set_start_at_login(start_at_login);
             state.set_appearance_index(appearance_index as i32);
             state.set_language_index(language_index as i32);
-            state.set_version(env!("CARGO_PKG_VERSION").into());
-            state.set_beta(keyless_core::is_prerelease(env!("CARGO_PKG_VERSION")));
+            state.set_version(VERSION.into());
+            state.set_beta(keyless_core::is_prerelease(VERSION));
+            state.set_update_channel(update_channel);
             state.set_dev(keyless_core::DEV_BUILD);
         });
         drop(settings);
@@ -699,6 +717,92 @@ impl App {
         self.update_indicator();
     }
 
+    // ----- updates -----
+    //
+    // Keyless goes online only from here, and only when the user clicks "Check for
+    // updates" or "Update". The network calls run on their own thread.
+
+    fn set_update_state(&self, state: UpdateState) {
+        self.main.global::<AppState>().set_update_state(state as i32);
+    }
+
+    /// Asks GitHub for its release list. The first time, asks the user first.
+    fn check_updates(&self) {
+        if !self.settings.borrow().update_check_allowed {
+            self.set_update_state(UpdateState::Asking);
+            return;
+        }
+        self.set_update_state(UpdateState::Checking);
+        std::thread::spawn(|| {
+            let result = update::download(&updates::releases_api_url(), &user_agent())
+                .map_err(|e| e.to_string())
+                .and_then(|body| String::from_utf8(body).map_err(|e| e.to_string()))
+                .and_then(|json| updates::find_update(&json, VERSION));
+            post(move |app| app.on_update_checked(result));
+        });
+    }
+
+    /// "Check" in the first-time question.
+    fn allow_update_check(&self) {
+        self.settings.borrow_mut().update_check_allowed = true;
+        self.save();
+        self.check_updates();
+    }
+
+    fn on_update_checked(&self, result: Result<Option<updates::Update>, String>) {
+        match result {
+            Ok(Some(found)) => {
+                let state = self.main.global::<AppState>();
+                state.set_update_version(found.version.as_str().into());
+                state.set_update_notes(found.notes.as_str().into());
+                self.update.replace(Some(found));
+                self.set_update_state(UpdateState::Available);
+            }
+            Ok(None) => self.set_update_state(UpdateState::UpToDate),
+            Err(_) => self.set_update_state(UpdateState::CheckFailed),
+        }
+    }
+
+    /// "Update": downloads the installer and runs it once it matches the release's
+    /// checksums. Copies the installer didn't install get the download page instead.
+    fn install_update(&self) {
+        let found = self.update.borrow().clone();
+        let download = found
+            .filter(|_| self.update_channel == UpdateChannel::Installer)
+            .and_then(|found| Some((found.installer?, found.checksums?, found.version)));
+        let Some((installer, checksums, version)) = download else {
+            self.open_update_page();
+            return;
+        };
+        self.set_update_state(UpdateState::Downloading);
+        std::thread::spawn(move || {
+            let result = download_installer(&installer, &checksums, &version);
+            post(move |app| app.on_installer_ready(result));
+        });
+    }
+
+    fn on_installer_ready(&self, result: Result<PathBuf, String>) {
+        // The installer closes Keyless, keeps the start-at-sign-in choice and opens the new
+        // version (see packaging/windows/keyless.iss).
+        let started = result.and_then(|path| {
+            std::process::Command::new(path)
+                .args(["/SILENT", "/SUPPRESSMSGBOXES", "/NORESTART", "/update=1"])
+                .spawn()
+                .map_err(|e| e.to_string())
+        });
+        match started {
+            // Quitting first gives the keyboard back before the installer replaces Keyless.
+            Ok(_) => self.quit(),
+            Err(_) => self.set_update_state(UpdateState::Failed),
+        }
+    }
+
+    fn open_update_page(&self) {
+        let page = self.update.borrow().as_ref().map_or_else(updates::releases_page_url, |u| u.page.clone());
+        desktop::open_url(&page);
+        self.set_update_state(UpdateState::Idle);
+    }
+
     // ----- windows -----
 
     fn toggle_panel(&self) {
@@ -761,6 +865,11 @@ impl App {
         state.set_window_open(false);
         // An open "Are you sure?" counts as cancelled.
         state.set_confirm(0);
+        // So does the update dialog, unless a check or download is still running.
+        let running = [UpdateState::Checking, UpdateState::Downloading].map(|s| s as i32);
+        if !running.contains(&state.get_update_state()) {
+            state.set_update_state(UpdateState::Idle as i32);
+        }
         self.layout_timer.stop();
     }
 
@@ -785,6 +894,41 @@ impl App {
         let _ = self.tray.borrow().hide();
         let _ = slint::quit_event_loop();
     }
+}
+
+/// What the update part of the About page shows (`AppState.update-state`).
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+enum UpdateState {
+    Idle = 0,
+    /// The first check: what it sends, Check or Cancel.
+    Asking = 1,
+    Checking = 2,
+    UpToDate = 3,
+    CheckFailed = 4,
+    Available = 5,
+    Downloading = 6,
+    Failed = 7,
+}
+
+/// Sent with update checks and downloads, as GitHub asks. Nothing else is sent.
+fn user_agent() -> String {
+    format!("Keyless/{VERSION}")
+}
+
+/// Downloads the release's checksum list and its installer, and saves the installer to
+/// the temp folder only if it matches. Blocks: runs off the UI thread.
+fn download_installer(installer: &str, checksums: &str, version: &str) -> Result<PathBuf, String> {
+    let agent = user_agent();
+    let sums = update::download(checksums, &agent).map_err(|e| e.to_string())?;
+    let sums = String::from_utf8(sums).map_err(|e| e.to_string())?;
+    let name = updates::installer_name(version);
+    let data = update::download(installer, &agent).map_err(|e| e.to_string())?;
+    if !updates::matches_checksum(&data, &sums, &name) {
+        return Err("the installer doesn't match its checksum".into());
+    }
+    let path = std::env::temp_dir().join(&name);
+    std::fs::write(&path, data).map_err(|e| e.to_string())?;
+    Ok(path)
 }
 
 /// Why the last shortcut change failed. The UI words it in the current language.

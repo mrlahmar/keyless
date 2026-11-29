@@ -14,8 +14,8 @@ Both use `crates/keyless-core/src/keyboard.rs` to decide.
 
 ## Privacy
 
-Keyless never records, stores or sends keystrokes. It makes no network connections and
-has no telemetry. It doesn't collect any personal data.
+Keyless never records, stores or sends keystrokes. It has no telemetry and doesn't
+collect any personal data.
 
 It writes only:
 
@@ -26,9 +26,19 @@ It writes only:
 - on Linux, while it runs, a lock file in `$XDG_RUNTIME_DIR` so only one copy runs.
 
 This program will not transfer any information to other networked systems unless
-specifically requested by the user or the person installing or operating it. The only
-network action is opening a link in your browser when you click one (Source code,
-Report a problem).
+specifically requested by the user or the person installing or operating it. It goes
+online only when you ask:
+
+- **Check for updates** (About page, Windows): asks GitHub for the list of Keyless
+  releases. The first time, Keyless says what this sends and asks before checking. It
+  never checks on its own. GitHub sees your IP address, as with any website.
+- **Update** (installed with the installer): downloads the new installer from the
+  release on GitHub, checks it against the release's `SHA256SUMS.txt`, and runs it only
+  if it matches. Nothing is installed otherwise.
+- **Links** (Source code, Report a problem): open in your browser.
+
+On Linux, Keyless doesn't go online: the `.deb` gets updates from the apt repository, and
+the AppImage's button opens the download page.
 
 Release binaries are built by GitHub Actions from the tagged source and published with
 build provenance and SHA-256 checksums.

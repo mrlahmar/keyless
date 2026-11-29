@@ -1,5 +1,7 @@
 ; Keyless installer. Per-user, no administrator rights.
 ; Build: iscc /DAppVersion=1.2.3 /DSourceDir=<folder with keyless.exe, LICENSE, THIRD_PARTY_LICENSES.html> keyless.iss
+; Keyless's own updater runs it with /SILENT /SUPPRESSMSGBOXES /NORESTART /update=1: it then
+; keeps the user's start-at-sign-in choice and opens Keyless again when done.
 
 #ifndef AppVersion
   #error Pass /DAppVersion=x.y.z
@@ -56,10 +58,12 @@ Name: "{autodesktop}\Keyless"; Filename: "{app}\keyless.exe"; Tasks: desktopicon
 [Registry]
 ; Same entry the app writes from its settings, so either place can turn it off.
 ; Removed on uninstall by the [Code] section, only if it points to this installation.
-Root: HKCU; Subkey: "Software\Microsoft\Windows\CurrentVersion\Run"; ValueType: string; ValueName: "Keyless"; ValueData: """{app}\keyless.exe"" --background"; Tasks: startup
+; Left alone by updates from the app, so a choice made in Settings since then stays.
+Root: HKCU; Subkey: "Software\Microsoft\Windows\CurrentVersion\Run"; ValueType: string; ValueName: "Keyless"; ValueData: """{app}\keyless.exe"" --background"; Tasks: startup; Check: not FromKeyless
 
 [Run]
 Filename: "{app}\keyless.exe"; Description: "Open Keyless"; Flags: nowait postinstall skipifsilent
+Filename: "{app}\keyless.exe"; Flags: nowait; Check: FromKeyless
 
 [UninstallDelete]
 Type: filesandordirs; Name: "{userappdata}\Keyless"
@@ -67,6 +71,12 @@ Type: filesandordirs; Name: "{userappdata}\Keyless"
 [Code]
 const
   RunKey = 'Software\Microsoft\Windows\CurrentVersion\Run';
+
+// Started by Keyless's "Update" button.
+function FromKeyless(): Boolean;
+begin
+  Result := ExpandConstant('{param:update|0}') = '1';
+end;
 
 // Keyless runs in the tray with no visible window, so close it before files change.
 // Ending the process also removes its keyboard hook, so the keyboard is never left paused.

@@ -2,7 +2,7 @@
 // paused tag and the tray icon. State and actions are shared through the AppState
 // global; Rust keeps every window in sync.
 
-import { AboutSlint } from "std-widgets.slint";
+import { AboutSlint, ScrollView } from "std-widgets.slint";
 import { Theme } from "theme.slint";
 import { BetaTag, Button, Card, ChoiceCard, ChoiceChips, Detents, Divider, Icon, IconButton, Keycap, NavItem, Note, PageHeader, Rocker, Row, SectionLabel, ToggleRow } from "controls.slint";
 import { AppMark, Face } from "face.slint";
@@ -71,6 +71,16 @@ export global AppState {
     // The main window draws its own title bar (Linux): its top bar moves the window and
     // holds minimize and close.
     in-out property <bool> custom-title-bar;
+    // Check for updates. `update-channel`: 0 Windows installer (Keyless installs updates),
+    // 1 portable copy (Keyless checks, the user downloads), 2 the system's package manager
+    // brings updates (Linux .deb), 3 no check, only the download page (AppImage).
+    in-out property <int> update-channel;
+    // 0 nothing to show, 1 asking before the first check, 2 checking, 3 up to date,
+    // 4 couldn't check, 5 an update is available, 6 downloading it, 7 the update failed.
+    in-out property <int> update-state;
+    in-out property <string> update-version;
+    // What changed since this version, from the release notes (English).
+    in-out property <string> update-notes;
 
     callback toggle();
     callback resume();
@@ -99,6 +109,11 @@ export global AppState {
     callback move-window();
     callback minimize-window();
     callback close-window();
+    // Check for updates (the first time, after asking), and the update dialog's buttons.
+    callback check-updates();
+    callback allow-update-check();
+    callback install-update();
+    callback open-update-page();
 }
 
 global Choices {
@@ -877,14 +892,19 @@ component AboutPage inherits VerticalLayout {
     spacing: 22px;
     alignment: start;
 
-    Row {
-        spacing: 20px;
+    // A grid, not a Row: the update status below can wrap.
+    GridLayout {
+        spacing-horizontal: 20px;
         AppMark {
+            row: 0;
+            col: Theme.rtl ? 1 : 0;
             width: 96px;
             alive: AppState.window-open;
         }
         // Takes the spare width, so the mark stays at the start (the right in Arabic).
         VerticalLayout {
+            row: 0;
+            col: Theme.rtl ? 0 : 1;
             horizontal-stretch: 1;
             alignment: center;
             spacing: 6px;
@@ -918,6 +938,48 @@ component AboutPage inherits VerticalLayout {
                 font-weight: 700;
                 color: Theme.text-faint;
             }
+            if AppState.update-channel == 2: Text {
+                horizontal-alignment: Theme.start-align;
+                text: @tr("Updates come with your system updates.");
+                font-size: 13px;
+                color: Theme.text-muted;
+                wrap: word-wrap;
+            }
+            // The status sits beside the button on one line, so nothing below moves.
+            if AppState.update-channel != 2: GridLayout {
+                padding-top: 4px;
+                spacing-horizontal: 12px;
+                Button {
+                    row: 0;
+                    col: Theme.rtl ? 1 : 0;
+                    horizontal-stretch: 0;
+                    icon: AppState.update-channel == 3 ? "" : "refresh";
+                    text: AppState.update-channel == 3 ? @tr("Open download page") : @tr("Check for updates");
+                    button-height: 30px;
+                    enabled: AppState.update-state != 2 && AppState.update-state != 6;
+                    clicked => {
+                        if (AppState.update-channel == 3) {
+                            AppState.open-update-page();
+                        } else {
+                            AppState.check-updates();
+                        }
+                    }
+                }
+                Text {
+                    row: 0;
+                    col: Theme.rtl ? 0 : 1;
+                    horizontal-stretch: 1;
+                    horizontal-alignment: Theme.start-align;
+                    vertical-alignment: center;
+                    text: AppState.update-state == 2 ? @tr("Checking…")
+                        : AppState.update-state == 3 ? @tr("You have the latest version.")
+                        : AppState.update-state == 4 ? @tr("Couldn't reach GitHub. Try again later.")
+                        : "";
+                    font-size: 13px;
+                    color: Theme.text-muted;
+                    overflow: elide;
+                }
+            }
         }
     }
 
@@ -934,7 +996,7 @@ component AboutPage inherits VerticalLayout {
                 SectionLabel { text: @tr("PRIVACY"); }
                 Text {
                     horizontal-alignment: Theme.start-align;
-                    text: @tr("Keyless looks at each key only to decide whether to block it. Nothing is recorded, stored or sent. No network, no telemetry.");
+                    text: @tr("Keyless looks at each key only to decide whether to block it. Nothing is recorded, stored or sent. No telemetry, and no network unless you check for updates.");
                     font-size: 14px;
                     color: Theme.text;
                     wrap: word-wrap;
@@ -1000,7 +1062,7 @@ component AboutPage inherits VerticalLayout {
 
     Divider { }
 
-    // Slint's own credit, as its royalty-free license asks.
+    // Slint's own credit.
     Row {
         alignment: start;
         AboutSlint { width: 150px; }
@@ -1084,6 +1146,144 @@ component ConfirmDialog inherits Rectangle {
                         text: AppState.confirm == 1 ? @tr("Keep it") : @tr("Cancel");
                         kind: "primary";
                         clicked => { root.close(); }
+                    }
+                }
+            }
+        }
+    }
+}
+
+// ---------- Updates ----------
+
+// Asks before the first check, then shows what a newer version brings and gets it. Only
+// the Check and Update buttons go online. Esc closes, except while downloading.
+component UpdateDialog inherits Rectangle {
+    background: Theme.scrim;
+    accessible-role: groupbox;
+    accessible-label: title.text;
+
+    property <bool> asking: AppState.update-state == 1;
+    property <bool> busy: AppState.update-state == 6;
+    property <bool> failed: AppState.update-state == 7;
+    // Keyless installs the update itself (installed copies on Windows).
+    property <bool> installs: AppState.update-channel == 0 && !failed;
+
+    function close() {
+        if (!root.busy) {
+            AppState.update-state = 0;
+        }
+    }
+
+    init => { primary.focus(); }
+
+    // Swallows clicks outside the card.
+    TouchArea { }
+
+    FocusScope {
+        key-pressed(event) => {
+            if (event.text == Key.Escape) {
+                root.close();
+                return accept;
+            }
+            reject
+        }
+
+        Rectangle {
+            x: (parent.width - self.width) / 2;
+            y: (parent.height - self.height) / 2;
+            width: 480px;
+            height: card.preferred-height;
+            background: Theme.raised;
+            border-radius: Theme.radius-large;
+            border-width: 1px;
+            border-color: Theme.line-strong;
+            drop-shadow-blur: 24px;
+            drop-shadow-offset-y: 8px;
+            drop-shadow-color: #00000050;
+
+            card := VerticalLayout {
+                padding: 22px;
+                spacing: 12px;
+                title := Text {
+                    horizontal-alignment: Theme.start-align;
+                    text: root.asking ? @tr("Check for updates?")
+                        : root.failed ? @tr("The update didn't install")
+                        : @tr("Keyless {} is available", AppState.update-version);
+                    font-size: 20px;
+                    font-weight: 700;
+                    color: Theme.text;
+                    wrap: word-wrap;
+                }
+                Text {
+                    horizontal-alignment: Theme.start-align;
+                    text: root.asking ? @tr("Keyless asks GitHub for the latest version. Nothing about you or your keystrokes is sent. GitHub sees your IP address, as with any website. Keyless never checks on its own.")
+                        : root.failed ? @tr("The download failed or didn't match its published checksum, so nothing was installed. You can download it yourself instead.")
+                        : @tr("You have {}.", AppState.version);
+                    font-size: 14px;
+                    color: Theme.text-muted;
+                    wrap: word-wrap;
+                }
+                if !root.asking && !root.failed: SectionLabel {
+                    text: @tr("WHAT'S NEW");
+                }
+                if !root.asking && !root.failed: Rectangle {
+                    height: min(notes.preferred-height + 24px, 220px);
+                    border-radius: Theme.radius-small;
+                    border-width: 1px;
+                    border-color: Theme.line;
+                    background: Theme.window;
+                    scroll := ScrollView {
+                        x: 1px;
+                        y: 1px;
+                        width: parent.width - 2px;
+                        height: parent.height - 2px;
+                        content-width: self.visible-width;
+                        content-height: notes.preferred-height + 24px;
+                        notes := Text {
+                            x: 12px;
+                            y: 12px;
+                            width: scroll.visible-width - 24px;
+                            // English in every language, so always left to right.
+                            horizontal-alignment: left;
+                            text: AppState.update-notes;
+                            font-size: 13px;
+                            color: Theme.text;
+                            wrap: word-wrap;
+                        }
+                    }
+                }
+                if root.installs && !root.asking: Text {
+                    horizontal-alignment: Theme.start-align;
+                    text: root.busy ? @tr("Downloading and checking the update…")
+                        : @tr("Keyless closes, installs the update and opens again.");
+                    font-size: 13px;
+                    color: Theme.text-muted;
+                    wrap: word-wrap;
+                }
+                Row {
+                    padding-top: 6px;
+                    spacing: 8px;
+                    alignment: end;
+                    Button {
+                        text: root.asking ? @tr("Cancel") : root.failed ? @tr("Close") : @tr("Later");
+                        enabled: !root.busy;
+                        clicked => { root.close(); }
+                    }
+                    primary := Button {
+                        text: root.asking ? @tr("Check")
+                            : root.installs ? @tr("Update")
+                            : @tr("Open download page");
+                        kind: "primary";
+                        enabled: !root.busy;
+                        clicked => {
+                            if (root.asking) {
+                                AppState.allow-update-check();
+                            } else if (root.installs) {
+                                AppState.install-update();
+                            } else {
+                                AppState.open-update-page();
+                            }
+                        }
                     }
                 }
             }
@@ -1264,6 +1464,11 @@ export component MainWindow inherits Window {
     }
 
     if AppState.confirm != 0: ConfirmDialog {
+        width: root.width;
+        height: root.height;
+    }
+
+    if AppState.update-state == 1 || AppState.update-state >= 5: UpdateDialog {
         width: root.width;
         height: root.height;
     }

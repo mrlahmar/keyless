@@ -1,11 +1,13 @@
 //! Platform-independent parts of Keyless: the keyboard state machine, the shortcut
-//! model, mouse blocking, keyboard layout positions and settings. Nothing here touches the OS or the UI.
+//! model, mouse blocking, keyboard layout positions, settings and the update check's
+//! decisions. Nothing here touches the OS, the network or the UI.
 
 pub mod keyboard;
 pub mod layout;
 pub mod mouse;
 pub mod settings;
 pub mod shortcut;
+pub mod update;
 
 pub use keyboard::{Capture, Decision, KeyEvent, Keyboard, MAX_KEY_CODE};
 pub use layout::{KeyCap, LAYOUT_KEYS};

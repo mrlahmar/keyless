@@ -137,6 +137,17 @@ export component Icon {
         fill: transparent;
         commands: "M9 1.5 a4.5 4.5 0 0 1 4.5 4.5 v6 a4.5 4.5 0 0 1 -9 0 v-6 a4.5 4.5 0 0 1 4.5 -4.5 z M9 4.2 v2.6";
     }
+    // Two arrows going around: Check for updates.
+    if name == "refresh": Path {
+        width: 100%;
+        height: 100%;
+        viewbox-width: 18;
+        viewbox-height: 18;
+        stroke: tint;
+        stroke-width: 1.6px;
+        fill: transparent;
+        commands: "M2.5 9 a6.5 6.5 0 0 1 11.2 -4.5 L15.5 6.2 M15.5 2.5 v3.7 h-3.7 M15.5 9 a6.5 6.5 0 0 1 -11.2 4.5 L2.5 11.8 M6.2 11.8 h-3.7 v3.7";
+    }
     // Window buttons, for the title bar Keyless draws itself on Linux.
     if name == "minimize": Path {
         width: 100%;
@@ -185,7 +196,14 @@ export component Button inherits Rectangle {
     in property <bool> enabled: true;
     in property <string> accessible-name: text;
     in property <length> button-height: 36px;
+    // Optional icon before the text, by `Icon` name.
+    in property <string> icon;
     callback clicked;
+
+    property <brush> content-color: !enabled ? Theme.text-faint
+        : kind == "primary" ? Theme.on-invert
+        : kind == "signal" ? Theme.on-signal
+        : Theme.text;
 
     height: button-height;
     border-radius: Theme.radius-small;
@@ -207,10 +225,21 @@ export component Button inherits Rectangle {
         activated => { root.clicked(); }
     }
 
+    // A HorizontalLayout, not a Row: a flexbox here changes the height the button reports
+    // to its parent. The icon goes before the text, which is on the right in Arabic.
     HorizontalLayout {
         padding-left: kind == "signal" ? 12px : 14px;
         padding-right: kind == "signal" ? 12px : 14px;
+        spacing: 8px;
         alignment: center;
+        if root.icon != "" && !Theme.rtl: VerticalLayout {
+            alignment: center;
+            Icon {
+                name: root.icon;
+                size: 16px;
+                tint: root.content-color;
+            }
+        }
         Text {
             horizontal-alignment: Theme.start-align;
             text: root.text;
@@ -218,11 +247,16 @@ export component Button inherits Rectangle {
             font-size: kind == "signal" ? Theme.small : 14px;
             font-weight: kind == "signal" ? 700 : 500;
             letter-spacing: (kind == "signal" ? 1.2px : 0px) * Theme.tracking;
-            color: !enabled ? Theme.text-faint
-                : kind == "primary" ? Theme.on-invert
-                : kind == "signal" ? Theme.on-signal
-                : Theme.text;
+            color: root.content-color;
             vertical-alignment: center;
+        }
+        if root.icon != "" && Theme.rtl: VerticalLayout {
+            alignment: center;
+            Icon {
+                name: root.icon;
+                size: 16px;
+                tint: root.content-color;
+            }
         }
     }
 
