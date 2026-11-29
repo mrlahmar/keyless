@@ -1,0 +1,29 @@
+---
+// Short links that always start the newest download, for places that can't run code,
+// like the README: /get/windows/, /get/windows-portable/, /get/linux/, /get/appimage/.
+// Rebuilt with the rest of the site after every release.
+import { files } from '../../release';
+
+export function getStaticPaths() {
+  return [
+    { params: { download: 'windows' }, props: { target: files.windows } },
+    { params: { download: 'windows-portable' }, props: { target: files.zip } },
+    { params: { download: 'linux' }, props: { target: files.deb } },
+    { params: { download: 'appimage' }, props: { target: files.appimage } },
+  ];
+}
+const { target } = Astro.props;
+---
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta http-equiv="refresh" content={`0; url=${target.url}`}>
+<title>Downloading {target.name}</title>
+<link rel="canonical" href={target.url}>
+</head>
+<body style="font-family: system-ui, sans-serif; padding: 40px; text-align: center">
+<p>Your download of <strong>{target.name}</strong> should start now. If it doesn't, <a href={target.url}>download it here</a>.</p>
+</body>
+</html>

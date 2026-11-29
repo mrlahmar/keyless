@@ -1,0 +1,212 @@
+---
+// Everything below the hero.
+import Download from './Download.astro';
+import Icon from './Icon.astro';
+import UseCases from './UseCases.astro';
+const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
+
+const languages = ['Keyboard paused', 'Clavier en pause', 'Teclado en pausa', '键盘已暂停', 'Клавиатура на паузе', 'कीबोर्ड रुका हुआ है', 'Teclado pausado', 'Keyboard dijeda', 'لوحة المفاتيح متوقفة مؤقتًا', 'কীবোর্ড বিরতিতে আছে'];
+---
+<div class="wrap">
+  <section id="why" class="why">
+    <div class="video reveal"><iframe src="https://www.youtube-nocookie.com/embed/CE2YX23Y_-0" title="Keyless: why I built it and how it works" loading="lazy" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div>
+    <div class="reveal" style="--delay: .1s">
+      <span class="label mono">Why it exists</span>
+      <h2>Built to rest a hand on the keys</h2>
+      <p>I have a physical disability. To reach something on the far side of my desk, I often have to rest my hand or arm on the keyboard, and it types whatever is under it.</p>
+      <p>Keyless lets me lean on the keyboard and keep using the mouse.</p>
+    </div>
+  </section>
+
+  <section class="uses">
+    <span class="label mono reveal">Also handy when</span>
+    <UseCases />
+  </section>
+
+  <section id="features">
+    <div class="feat">
+      <picture class="reveal">
+        <source media="(prefers-color-scheme: dark)" srcset={`${base}demo-dark.gif`}>
+        <img src={`${base}demo-light.gif`} alt="The Keyless window and tray panel, pausing and resuming the keyboard" width="960" height="682" loading="lazy">
+      </picture>
+      <div class="reveal" style="--delay: .1s">
+        <span class="label mono">How it works</span>
+        <h2>One shortcut. That's the whole manual.</h2>
+        <p class="lead">Press it to pause, press it again to resume. Or flip the switch in the tray.</p>
+        <div class="combo" aria-label="Control Alt K">
+          <span class="key">Ctrl</span><span class="plus">+</span><span class="key">Alt</span><span class="plus">+</span><span class="key">K</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="bento">
+      <div class="box wide reveal">
+        <div class="visual seg" aria-hidden="true">
+          <span class="slide"></span>
+          <span>Keeps working</span><span>Block clicks</span><span>Freeze it</span>
+        </div>
+        <h3><Icon name="mouse" size={18} />Pause the mouse too</h3>
+        <p>Clicks only, or the pointer as well. For when the cat goes for the trackpad.</p>
+      </div>
+
+      <div class="box reveal" style="--delay: .06s">
+        <div class="visual ring" aria-hidden="true">
+          <svg viewBox="0 0 80 80"><circle cx="40" cy="40" r="32" class="track" /><circle cx="40" cy="40" r="32" class="arc" /></svg>
+          <span class="mono">15<small>min</small></span>
+        </div>
+        <h3><Icon name="clock" size={18} />Auto-resume</h3>
+        <p>After 5, 15, 30 or 60 minutes, in case you forget. You will.</p>
+      </div>
+
+      <div class="box reveal">
+        <div class="visual back" aria-hidden="true">
+          <div class="causes"><span>Lock</span><span>Sign out</span><span>Sleep</span></div>
+          <Icon name="arrow" size={16} />
+          <span class="on"><i></i>On</span>
+        </div>
+        <h3><Icon name="lock" size={18} />Comes back on its own</h3>
+        <p>Lock the screen, sign out or sleep, and the keyboard is on again.</p>
+      </div>
+
+      <div class="box reveal" style="--delay: .06s">
+        <div class="visual upd" aria-hidden="true">
+          <span class="fake-btn"><Icon name="refresh" size={15} />Check for updates</span>
+          <span class="result">You have the latest version.</span>
+        </div>
+        <h3><Icon name="refresh" size={18} />Updates when you ask</h3>
+        <p>From the About page, never behind your back. It shows what changed, too.</p>
+      </div>
+
+      <div class="box reveal" style="--delay: .12s">
+        <div class="visual langs" aria-hidden="true">
+          <span class="tagdot"></span>
+          <span class="words">{languages.map((l) => <span>{l}</span>)}</span>
+        </div>
+        <h3><Icon name="globe" size={18} />Windows and Linux</h3>
+        <p>X11 and Wayland too. 10 languages, light and dark.</p>
+      </div>
+    </div>
+  </section>
+
+  <div class="privacy reveal">
+    <img src={`${base}keyless.svg`} alt="" width="64" height="64">
+    <div>
+      <h2>Nothing leaves your PC</h2>
+      <p>Keyless never records, stores or sends keystrokes, and has no telemetry. It goes online only when you click Check for updates. The code is open, so you don't have to take our word for it.</p>
+    </div>
+    <a class="btn" href={`${base}privacy/`}>Privacy and security</a>
+  </div>
+
+  <section class="cta">
+    <h2 class="reveal">Your keyboard deserves a break.</h2>
+    <p class="reveal" style="--delay: .05s">Takes a minute to install. Stays out of your way after that.</p>
+    <div class="reveal" style="--delay: .1s"><Download id="cta" /></div>
+  </section>
+</div>
+
+<style>
+  .why { display: grid; grid-template-columns: 1.2fr 1fr; gap: 56px; align-items: center; padding-top: 140px; }
+  .why p, .lead { font-size: 18px; color: var(--muted); margin: 0 0 14px; }
+  .video { position: relative; aspect-ratio: 16 / 9; border-radius: 18px; overflow: hidden; background: #000; box-shadow: 0 24px 60px #0004; }
+  .video iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+
+  /* Cards share one calm hover. */
+  .box { border-radius: 20px; background: var(--raised); border: 1px solid var(--line); transition: transform var(--hover) var(--ease), border-color var(--hover) var(--ease), box-shadow var(--hover) var(--ease), opacity .6s ease; }
+  .box:hover { transform: translateY(-4px); border-color: var(--line-strong); box-shadow: 0 18px 40px #0002; }
+
+  /* How it works */
+  .feat { display: grid; grid-template-columns: 1.15fr 1fr; gap: 56px; align-items: center; }
+  .feat img { border-radius: 16px; border: 1px solid var(--line); width: 100%; height: auto; }
+  .combo { display: flex; align-items: center; gap: 8px; margin-top: 22px; }
+  .combo .key { display: inline-grid; place-items: center; height: 44px; min-width: 52px; padding: 0 10px; border-radius: 9px; background: var(--cap); border: 1px solid var(--cap-edge); border-bottom-width: 4px; font: 700 14px var(--mono); color: var(--cap-text); animation: press 3.4s var(--ease) infinite; }
+  .combo .key:nth-of-type(2) { animation-delay: .14s; }
+  .combo .key:nth-of-type(3) { animation-delay: .28s; }
+  .plus { color: var(--faint); font-weight: 700; }
+  /* The text color flips in one step, so it never passes through grey. */
+  @keyframes press {
+    0%, 68% { transform: none; border-bottom-width: 4px; background: var(--cap); color: var(--cap-text); }
+    68.1%, 90% { color: #121212; }
+    74%, 86% { transform: translateY(3px); border-bottom-width: 1px; background: var(--signal); }
+    90.1%, 100% { color: var(--cap-text); }
+    96%, 100% { transform: none; border-bottom-width: 4px; background: var(--cap); }
+  }
+
+  /* Feature cards: different sizes, each with a small live picture. */
+  .bento { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-top: 56px; }
+  .box { padding: 22px; display: grid; align-content: start; }
+  .box.wide { grid-column: span 2; }
+  .box h3 { display: flex; align-items: center; gap: 8px; font-size: 18px; margin: 18px 0 6px; }
+  .box p { margin: 0; color: var(--muted); }
+  .visual { height: 112px; border-radius: 14px; background: var(--inset); border: 1px solid var(--line); display: flex; align-items: center; justify-content: center; gap: 14px; overflow: hidden; }
+
+  .seg { position: relative; padding: 0 18px; }
+  .seg > span:not(.slide) { position: relative; z-index: 1; flex: 1; text-align: center; padding: 12px 0; font-weight: 700; font-size: 14px; color: var(--muted); }
+  .seg .slide { position: absolute; left: 18px; top: 50%; width: calc((100% - 36px) / 3); height: 46px; transform: translateY(-50%); border-radius: 12px; background: var(--raised); border: 1px solid var(--signal); box-shadow: 0 6px 16px #0003; animation: seg 7.5s var(--ease) infinite; }
+  @keyframes seg { 0%, 26% { transform: translate(0, -50%); } 33%, 59% { transform: translate(100%, -50%); } 66%, 92% { transform: translate(200%, -50%); } 100% { transform: translate(0, -50%); } }
+
+  .ring { position: relative; }
+  .ring svg { width: 84px; height: 84px; transform: rotate(-90deg); }
+  .ring circle { fill: none; stroke-width: 7; }
+  .ring .track { stroke: var(--line-strong); }
+  .ring .arc { stroke: var(--signal); stroke-linecap: round; stroke-dasharray: 201; animation: countdown 8s linear infinite; }
+  @keyframes countdown { from { stroke-dashoffset: 0; } to { stroke-dashoffset: 201; } }
+  .ring > span { position: absolute; display: grid; justify-items: center; font-size: 20px; line-height: 1; }
+  .ring small { font-size: 10px; color: var(--faint); margin-top: 2px; }
+
+  .back { padding: 0 16px; color: var(--faint); }
+  .causes { display: grid; gap: 6px; }
+  .causes span { padding: 4px 10px; border-radius: 8px; border: 1px solid var(--line-strong); font-size: 13px; color: var(--muted); text-align: center; animation: cause 6s var(--ease) infinite; }
+  .causes span:nth-child(2) { animation-delay: 2s; }
+  .causes span:nth-child(3) { animation-delay: 4s; }
+  @keyframes cause { 0%, 30%, 100% { border-color: var(--line-strong); color: var(--muted); } 8%, 24% { border-color: var(--text); color: var(--text); } }
+  .on { display: inline-flex; align-items: center; gap: 7px; padding: 8px 14px; border-radius: 999px; background: var(--raised); border: 1px solid var(--go); font: 700 12px var(--mono); color: var(--text); text-transform: uppercase; }
+  .on i { width: 8px; height: 8px; border-radius: 50%; background: var(--go); animation: blinkon 2s var(--ease) infinite; }
+  @keyframes blinkon { 50% { opacity: .35; } }
+
+  .upd { flex-direction: column; gap: 10px; }
+  .fake-btn { display: inline-flex; align-items: center; gap: 8px; padding: 7px 14px; border-radius: 9px; border: 1px solid var(--line-strong); background: var(--raised); font-size: 14px; font-weight: 500; }
+  .fake-btn :global(.icon) { animation: spin 5s var(--ease) infinite; }
+  @keyframes spin { 0%, 70% { transform: rotate(0); } 90%, 100% { transform: rotate(360deg); } }
+  .result { font-size: 13px; color: var(--faint); animation: result 5s var(--ease) infinite; }
+  @keyframes result { 0%, 82% { opacity: 0; transform: translateY(4px); } 92%, 100% { opacity: 1; transform: none; } }
+
+  .langs { gap: 10px; padding: 0 16px; }
+  .tagdot { flex: none; width: 9px; height: 9px; border-radius: 50%; background: var(--signal); }
+  .words { position: relative; display: block; height: 28px; overflow: hidden; flex: 1; max-width: 210px; }
+  .words span { position: absolute; inset: 0; display: flex; align-items: center; font-weight: 700; font-size: 16px; white-space: nowrap; opacity: 0; animation: word 20s var(--ease) infinite; }
+  .words span:nth-child(1) { animation-delay: 0s; }
+  .words span:nth-child(2) { animation-delay: 2s; }
+  .words span:nth-child(3) { animation-delay: 4s; }
+  .words span:nth-child(4) { animation-delay: 6s; }
+  .words span:nth-child(5) { animation-delay: 8s; }
+  .words span:nth-child(6) { animation-delay: 10s; }
+  .words span:nth-child(7) { animation-delay: 12s; }
+  .words span:nth-child(8) { animation-delay: 14s; }
+  .words span:nth-child(9) { animation-delay: 16s; }
+  .words span:nth-child(10) { animation-delay: 18s; }
+  @keyframes word { 0% { opacity: 0; transform: translateY(100%); } 2%, 9% { opacity: 1; transform: none; } 11%, 100% { opacity: 0; transform: translateY(-100%); } }
+
+  .privacy { margin-top: 110px; padding: 32px; border-radius: 20px; background: var(--raised); border: 1px solid var(--line); display: grid; grid-template-columns: auto 1fr auto; gap: 24px; align-items: center; }
+  .privacy h2 { margin: 0; font-size: 22px; }
+  .privacy p { margin: 4px 0 0; color: var(--muted); }
+  .privacy img { transition: transform .6s var(--ease); }
+  .privacy:hover img { transform: rotate(-6deg) scale(1.04); }
+
+  .cta { text-align: center; padding-top: 120px; }
+  .cta h2 { font-size: clamp(32px, 4.4vw, 48px); margin-bottom: 10px; }
+  .cta > p { color: var(--muted); font-size: 18px; margin: 0 0 28px; }
+
+  @media (max-width: 900px) {
+    .why, .feat { grid-template-columns: 1fr; gap: 28px; }
+    .why { padding-top: 96px; }
+    .bento { grid-template-columns: 1fr 1fr; }
+    .box.wide { grid-column: span 2; }
+    .privacy { grid-template-columns: 1fr; text-align: center; }
+    .privacy img { margin: 0 auto; }
+  }
+  @media (max-width: 560px) {
+    .bento { grid-template-columns: 1fr; }
+    .box.wide { grid-column: auto; }
+    .seg > span:not(.slide) { font-size: 12px; }
+  }
+</style>

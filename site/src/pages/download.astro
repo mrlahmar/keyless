@@ -1,0 +1,215 @@
+---
+// Every way to get Keyless. The visitor's system is listed first and marked.
+import Base from '../layouts/Base.astro';
+import Code from '../components/Code.astro';
+import Icon from '../components/Icon.astro';
+import { aptInstall, aptKey, aptSource, appimageRun, debInstall, files, linuxGuideUrl, releasesUrl, repoUrl, udevRule, version } from '../release';
+const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
+---
+<Base title="Download Keyless">
+  <div class="wrap page">
+    <header class="top reveal">
+      <h1>Download Keyless</h1>
+      <p>Same app everywhere. Pick how you like to install things.</p>
+      <div class="facts">
+        <span class="pill mono">v{version}</span>
+        <a href={`${base}changelog/`}>What's new<Icon name="arrow" size={14} /></a>
+        <a href={releasesUrl} target="_blank" rel="noopener">All releases on GitHub<Icon name="arrow" size={14} /></a>
+      </div>
+    </header>
+
+    <div class="systems">
+      <section id="windows" class="system reveal">
+        <h2><Icon name="windows" size={22} />Windows <span class="yours">Your system</span></h2>
+        <div class="rows">
+          <a class="row win-rec" href={files.windows.url}>
+            <span class="what"><b>Installer <span class="rec mono">Recommended</span></b><span>Windows 10 and 11 · x64 · no admin rights needed. Updates itself when you ask.</span></span>
+            <span class="file mono">.exe{files.windows.size && <small>{files.windows.size}</small>}</span>
+            <Icon name="download" />
+          </a>
+          <a class="row" href={files.zip.url}>
+            <span class="what"><b>Portable</b><span>A single keyless.exe. Unzip and run, nothing to install.</span></span>
+            <span class="file mono">.zip{files.zip.size && <small>{files.zip.size}</small>}</span>
+            <Icon name="download" />
+          </a>
+        </div>
+        <p class="note">Not code-signed yet, so Windows may say "Windows protected your PC". Click More info, then Run anyway. Signing is on its way.</p>
+      </section>
+
+      <section id="linux" class="system reveal">
+        <h2><Icon name="linux" size={22} />Linux <span class="yours">Your system</span></h2>
+        <p class="intro">x86_64, X11 and Wayland, glibc 2.36 or newer.</p>
+
+        <div class="featured">
+          <div class="feat-head">
+            <div>
+              <span class="rec mono">Recommended</span>
+              <h3>.deb package</h3>
+              <p>Debian, Ubuntu, Linux Mint, Pop!_OS and friends. Updates show up in Software Updater with everything else.</p>
+            </div>
+            <a class="btn primary big" href={files.deb.url}><Icon name="download" />Download .deb{files.deb.size && <small>{files.deb.size}</small>}</a>
+          </div>
+          <ol class="easy">
+            <li><span class="num">1</span><b>Download it</b><span>One file, {files.deb.size ?? 'a few MB'}.</span></li>
+            <li><span class="num">2</span><b>Double-click it</b><span>Your software center installs it. Password, Install, done.</span></li>
+            <li><span class="num">3</span><b>Forget about it</b><span>It adds the Keyless repository, so updates come with your system updates.</span></li>
+          </ol>
+          <div class="cli"><span>Or from the folder you saved it to:</span><Code text={debInstall} /></div>
+        </div>
+
+        <div class="alt">
+          <h3>Other ways to install</h3>
+          <div class="tabs" role="tablist" aria-label="Other ways to install">
+            <button role="tab" id="tab-apt" aria-controls="panel-apt" aria-selected="true">Terminal <span>apt</span></button>
+            <button role="tab" id="tab-appimage" aria-controls="panel-appimage" aria-selected="false" tabindex="-1">AppImage <span>any distro</span></button>
+          </div>
+
+          <div role="tabpanel" id="panel-apt" aria-labelledby="tab-apt">
+            <p>The same as the .deb, typed out. Updates still come with your system updates.</p>
+            <ol class="steps">
+              <li><span class="num">1</span><div><b>Trust the Keyless signing key</b><Code text={aptKey} /></div></li>
+              <li><span class="num">2</span><div><b>Add the repository</b><Code text={aptSource} /></div></li>
+              <li><span class="num">3</span><div><b>Install</b><Code text={aptInstall} /></div></li>
+            </ol>
+          </div>
+
+          <div role="tabpanel" id="panel-appimage" aria-labelledby="tab-appimage" hidden>
+            <p>Runs on any distro without installing. You update it by downloading the new one.</p>
+            <a class="row" href={files.appimage.url}>
+              <span class="what"><b>Download the AppImage</b><span>x86_64 · glibc 2.36 or newer · systemd</span></span>
+              <span class="file mono">.AppImage{files.appimage.size && <small>{files.appimage.size}</small>}</span>
+              <Icon name="download" />
+            </a>
+            <ol class="steps">
+              <li><span class="num">1</span><div><b>Let Keyless use the keyboard (once)</b><Code text={udevRule} /></div></li>
+              <li><span class="num">2</span><div><b>Run it</b><Code text={appimageRun} /></div></li>
+            </ol>
+          </div>
+        </div>
+        <p class="note">Tray icon on GNOME, other setups and what differs from Windows: <a href={linuxGuideUrl} target="_blank" rel="noopener">Keyless on Linux</a>.</p>
+      </section>
+
+      <section id="macos" class="system reveal">
+        <h2><Icon name="laptop" size={22} />macOS <span class="yours">Your system</span></h2>
+        <p class="intro">Not yet. It's planned, and the plan currently includes finding a Mac to test on. Watch the repository to hear when it lands.</p>
+        <a class="btn" href={repoUrl} target="_blank" rel="noopener"><Icon name="github" />Watch on GitHub</a>
+      </section>
+
+      <section id="source" class="system reveal">
+        <h2><Icon name="github" size={22} />From source</h2>
+        <p class="intro">Rust and a few minutes. <code>cargo run</code> and you're in. The README has the details.</p>
+        <a class="btn" href={repoUrl} target="_blank" rel="noopener"><Icon name="github" />Open the repository</a>
+      </section>
+    </div>
+  </div>
+</Base>
+
+<style>
+  .page { padding: 48px 0 0; max-width: 820px; }
+  .top { text-align: center; margin-bottom: 40px; }
+  h1 { font-size: clamp(36px, 5vw, 56px); letter-spacing: -.03em; margin: 0 0 8px; }
+  .top > p { color: var(--muted); font-size: 18px; margin: 0 0 18px; }
+  .facts { display: flex; gap: 18px; justify-content: center; align-items: center; flex-wrap: wrap; font-size: 15px; }
+  .facts a { display: inline-flex; align-items: center; gap: 4px; color: var(--muted); text-decoration: none; }
+  .facts a:hover { color: var(--text); }
+  .facts a:hover :global(.icon) { transform: translateX(3px); }
+  .facts :global(.icon) { transition: transform var(--hover) var(--ease); }
+  .pill { padding: 4px 10px; border-radius: 999px; background: var(--inset); font-size: 12px; color: var(--muted); }
+
+  .systems { display: flex; flex-direction: column; gap: 20px; }
+  /* The visitor's system comes first and says so. */
+  :global(html[data-os="linux"]) #linux, :global(html[data-os="mac"]) #macos { order: -1; }
+  .yours { display: none; margin-left: 8px; padding: 3px 9px; border-radius: 999px; background: var(--go); color: #08130d; font: 700 11px var(--mono); letter-spacing: .06em; text-transform: uppercase; vertical-align: middle; }
+  :global(html:not([data-os])) #windows .yours, :global(html[data-os="windows"]) #windows .yours,
+  :global(html[data-os="linux"]) #linux .yours, :global(html[data-os="mac"]) #macos .yours { display: inline-block; }
+
+  .system { padding: 28px; border-radius: 20px; background: var(--raised); border: 1px solid var(--line); scroll-margin-top: 24px; }
+  .system:target { border-color: var(--signal); }
+  h2 { display: flex; align-items: center; gap: 12px; font-size: 24px; margin: 0 0 16px; }
+  .intro, .note { color: var(--muted); margin: 0 0 18px; }
+  .note { margin: 16px 0 0; font-size: 14px; color: var(--faint); }
+  .note a { color: var(--signal-text); }
+  code { font: 700 .88em var(--mono); padding: 1px 5px; border-radius: 5px; background: var(--inset); }
+
+  .rows { display: grid; gap: 8px; }
+  .row { display: grid; grid-template-columns: 1fr auto auto; gap: 16px; align-items: center; padding: 14px 16px; border-radius: 14px; border: 1px solid var(--line); text-decoration: none; transition: border-color var(--hover) var(--ease), background var(--hover) var(--ease), transform var(--hover) var(--ease); }
+  .row:hover { border-color: var(--text); background: var(--window); transform: translateX(4px); }
+  .row :global(.icon-download) { transition: transform var(--hover) var(--ease); }
+  .row:hover :global(.icon-download) { transform: translateY(3px); }
+  .what { display: grid; gap: 2px; }
+  .what b { font-size: 16px; }
+  .what > span { font-size: 14px; color: var(--faint); }
+  .file { display: grid; justify-items: end; font-size: 13px; color: var(--muted); }
+  .file small { font: 500 12px var(--sans); color: var(--faint); letter-spacing: 0; text-transform: none; }
+
+  .steps { list-style: none; padding: 0; margin: 0 0 20px; display: grid; gap: 16px; }
+  .steps li { display: grid; grid-template-columns: 30px minmax(0, 1fr); gap: 12px; }
+  .steps li > div { display: grid; gap: 8px; }
+  .num { display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; background: var(--invert); color: var(--on-invert); font: 700 13px var(--mono); }
+
+  @keyframes open { from { opacity: 0; transform: translateY(-6px); } }
+
+  /* The recommended Linux download. Highlighted only for Linux visitors; elsewhere it's
+     just the first option. */
+  .featured { position: relative; padding: 24px; border-radius: 18px; border: 1px solid var(--line); background: var(--window); }
+  :global(html[data-os="linux"]) .featured { border-color: var(--go); background: radial-gradient(120% 140% at 100% 0%, color-mix(in srgb, var(--go) 14%, transparent), transparent 60%), var(--window); box-shadow: 0 16px 40px #0002; }
+  .feat-head { display: flex; gap: 20px; align-items: center; justify-content: space-between; flex-wrap: wrap; }
+  .feat-head > div { flex: 1 1 300px; }
+  .feat-head h3 { font-size: 22px; margin: 8px 0 4px; }
+  .feat-head p { margin: 0; color: var(--muted); }
+  .rec { display: inline-block; padding: 3px 9px; border-radius: 999px; background: var(--inset); color: var(--muted); font-size: 11px; }
+  /* "Recommended" is green on the visitor's own system, neutral on the others. */
+  :global(html[data-os="linux"]) #linux .rec,
+  :global(html[data-os="windows"]) #windows .rec, :global(html:not([data-os])) #windows .rec { background: var(--go); color: #08130d; }
+  .what b .rec { margin-left: 8px; vertical-align: 2px; padding: 2px 8px; font-size: 10px; }
+  :global(html[data-os="windows"]) .win-rec, :global(html:not([data-os])) .win-rec { border-color: var(--go); background: radial-gradient(120% 160% at 100% 0%, color-mix(in srgb, var(--go) 12%, transparent), transparent 60%), var(--window); }
+  .big { padding: 14px 22px; font-size: 16px; }
+  .big small { font: 500 13px var(--sans); opacity: .75; }
+  .easy { list-style: none; margin: 22px 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+  .easy li { display: grid; align-content: start; gap: 4px; padding: 14px; border-radius: 14px; background: var(--raised); border: 1px solid var(--line); transition: border-color var(--hover) var(--ease), transform var(--hover) var(--ease); }
+  .easy li:hover { border-color: var(--line-strong); transform: translateY(-2px); }
+  .easy .num { margin-bottom: 6px; }
+  .easy span:not(.num) { font-size: 14px; color: var(--faint); }
+  .cli { display: grid; gap: 8px; margin-top: 18px; font-size: 14px; color: var(--faint); }
+
+  /* Other ways to install: tabs, so both are one click away and nothing is folded up. */
+  .alt { margin-top: 28px; }
+  .alt h3 { font-size: 18px; margin: 0 0 12px; }
+  .tabs { display: inline-flex; gap: 4px; padding: 4px; border-radius: 12px; background: var(--inset); margin-bottom: 16px; }
+  [role="tab"] { padding: 8px 16px; border: 0; border-radius: 9px; background: none; cursor: pointer; font-weight: 700; color: var(--muted); transition: background var(--hover) var(--ease), color var(--hover) var(--ease), box-shadow var(--hover) var(--ease); }
+  [role="tab"] span { font-weight: 500; font-size: 13px; color: var(--faint); margin-left: 4px; }
+  [role="tab"]:hover { color: var(--text); }
+  [role="tab"][aria-selected="true"] { background: var(--raised); color: var(--text); box-shadow: 0 1px 3px #0003; }
+  [role="tabpanel"] { display: grid; gap: 16px; animation: open .4s var(--ease); }
+  [role="tabpanel"] > p { margin: 0; color: var(--muted); }
+  [role="tabpanel"] .steps { margin: 0; }
+  @media (max-width: 700px) { .easy { grid-template-columns: 1fr; } }
+
+  @media (max-width: 600px) {
+    .system { padding: 20px; }
+    .row { grid-template-columns: 1fr auto; }
+    .row > :global(.icon-download) { display: none; }
+  }
+</style>
+
+<script>
+  const tabs = [...document.querySelectorAll<HTMLButtonElement>('.alt [role="tab"]')];
+  const select = (tab: HTMLButtonElement) => {
+    for (const t of tabs) {
+      const on = t === tab;
+      t.setAttribute('aria-selected', String(on));
+      t.tabIndex = on ? 0 : -1;
+      document.getElementById(t.getAttribute('aria-controls')!)!.hidden = !on;
+    }
+  };
+  tabs.forEach((tab, i) => {
+    tab.addEventListener('click', () => select(tab));
+    tab.addEventListener('keydown', (e) => {
+      const step = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
+      if (!step) return;
+      const next = tabs[(i + step + tabs.length) % tabs.length];
+      select(next);
+      next.focus();
+    });
+  });
+</script>

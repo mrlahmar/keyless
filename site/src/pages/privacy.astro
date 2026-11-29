@@ -1,0 +1,31 @@
+---
+// Privacy and security, read from SECURITY.md at build time, so the page and the file
+// can't disagree.
+import Base from '../layouts/Base.astro';
+import Prose from '../components/Prose.astro';
+import { render, repoFile } from '../markdown';
+
+// Everything after the file's "# Security" title.
+const html = render(repoFile('SECURITY.md').replace(/^# .*\n/, ''));
+const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
+---
+<Base title="Privacy and security · Keyless">
+  <div class="wrap page">
+    <header class="top reveal">
+      <img src={`${base}keyless.svg`} alt="" width="72" height="72">
+      <h1>Privacy and security</h1>
+      <p>Short version: your keystrokes never leave your computer. Long version below.</p>
+    </header>
+    <div class="card reveal" style="--delay: .08s"><Prose html={html} /></div>
+  </div>
+</Base>
+
+<style>
+  .page { padding: 48px 0 0; max-width: 760px; }
+  .top { text-align: center; margin-bottom: 36px; display: grid; justify-items: center; }
+  .top img { margin-bottom: 18px; }
+  h1 { font-size: clamp(34px, 5vw, 52px); letter-spacing: -.03em; margin: 0 0 8px; }
+  .top p { color: var(--muted); font-size: 18px; margin: 0; }
+  .card { padding: 32px; border-radius: 20px; background: var(--raised); border: 1px solid var(--line); }
+  @media (max-width: 600px) { .card { padding: 22px; } }
+</style>

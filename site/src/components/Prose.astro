@@ -1,0 +1,20 @@
+---
+// Styled container for rendered Markdown (see markdown.ts).
+interface Props { html: string }
+const { html } = Astro.props;
+---
+<div class="prose" set:html={html} />
+
+<style>
+  .prose { color: var(--muted); font-size: 16px; }
+  .prose :global(h2) { font-size: 22px; color: var(--text); margin: 32px 0 10px; }
+  .prose :global(h3) { font: 700 12px var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--faint); margin: 22px 0 10px; }
+  .prose :global(h2:first-child), .prose :global(h3:first-child) { margin-top: 0; }
+  .prose :global(p) { margin: 0 0 12px; }
+  .prose :global(ul) { margin: 0 0 12px; padding: 0; list-style: none; display: grid; gap: 8px; }
+  .prose :global(li) { position: relative; padding-left: 20px; }
+  .prose :global(li)::before { content: ""; position: absolute; left: 4px; top: .65em; width: 6px; height: 6px; border-radius: 50%; background: var(--signal); }
+  .prose :global(strong) { color: var(--text); }
+  .prose :global(code) { font: 700 .86em var(--mono); padding: 1px 5px; border-radius: 5px; background: var(--inset); color: var(--text); overflow-wrap: anywhere; }
+  .prose :global(a) { color: var(--signal-text); }
+</style>

@@ -1,0 +1,5 @@
+node_modules/
+dist/
+.astro/
+# Filled by scripts/assets.mjs from assets/ and docs/.
+public/

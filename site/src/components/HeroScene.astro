@@ -1,0 +1,140 @@
+---
+// The hero's picture, as a loop: something rests on the keyboard and types into a notes
+// window; Keyless pauses it (keys still go down, nothing types); the mouse clicks Resume.
+// Runs only while on screen. With reduced motion, it shows the paused moment, still.
+const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
+const rows = ['qwertyuiop', 'asdfghjkl', 'zxcvbnm'];
+---
+<div class="scene" id="scene" data-state="on" aria-hidden="true">
+  <img class="app" src={`${base}screenshots/control.png`} alt="" width="880" height="680">
+
+  <div class="tag"><span class="dot"></span><span class="tag-text">Keyboard paused</span><span class="resume" id="scene-resume">Resume</span></div>
+
+  <div class="notes">
+    <div class="bar"><i></i><i></i><i></i><span>very-important-email.txt</span></div>
+    <p class="text">Dear team, about the deadline: <span id="scene-typed"></span><span class="caret"></span></p>
+    <p class="status"><span class="light"></span><span id="scene-status">Your hand is typing this</span></p>
+  </div>
+
+  <div class="kb">
+    {rows.map((row) => (
+      <div class="row">{[...row].map((k) => <span class="key" data-key={k}>{k}</span>)}</div>
+    ))}
+    <div class="row"><span class="key space" data-key=" "></span></div>
+  </div>
+
+  <svg class="cursor" id="scene-cursor" width="22" height="22" viewBox="0 0 24 24"><path d="M4 2.5v17.2l4.6-4.4 3 6.6 3-1.4-3-6.4h6.3z" fill="#fff" stroke="#121212" stroke-width="1.5" stroke-linejoin="round"/></svg>
+</div>
+
+<style>
+  .scene { position: relative; aspect-ratio: 1.08; width: 100%; max-width: 600px; margin-inline: auto; }
+  .app { position: absolute; top: 4%; right: 0; width: 80%; height: auto; border-radius: 12px; border: 1px solid var(--line-strong); box-shadow: 0 30px 80px #0005; transform: rotate(2deg); transition: filter .5s; }
+  .scene[data-state="paused"] .app { filter: saturate(.6) brightness(.9); }
+
+  .tag { position: absolute; z-index: 4; top: 0; left: 50%; display: flex; align-items: center; gap: 10px; padding: 8px 8px 8px 14px; border-radius: 999px; background: var(--raised); border: 1px solid var(--signal); box-shadow: 0 12px 32px #0004; font-weight: 700; font-size: 14px; white-space: nowrap; opacity: 0; transform: translate(-50%, -14px) scale(.85); transition: opacity .35s, transform .45s cubic-bezier(.3, 1.6, .5, 1); }
+  .scene[data-state="paused"] .tag { opacity: 1; transform: translate(-50%, 0) scale(1); }
+  .dot { width: 9px; height: 9px; border-radius: 50%; background: var(--signal); animation: pulse 1.4s ease-in-out infinite; }
+  .resume { padding: 5px 12px; border-radius: 999px; background: var(--invert); color: var(--on-invert); font-size: 13px; transition: transform .12s; }
+  .resume.pressed { transform: scale(.88); }
+  @keyframes pulse { 50% { opacity: .3; } }
+
+  .notes { position: absolute; z-index: 2; left: 0; top: 30%; width: 64%; border-radius: 14px; background: var(--raised); border: 1px solid var(--line-strong); box-shadow: 0 20px 50px #0004; overflow: hidden; transform: rotate(-1.5deg); }
+  .bar { display: flex; align-items: center; gap: 6px; padding: 9px 12px; border-bottom: 1px solid var(--line); background: var(--window); }
+  .bar i { width: 9px; height: 9px; border-radius: 50%; background: var(--line-strong); }
+  .bar span { margin-left: 6px; font: 700 11px var(--mono); color: var(--faint); }
+  .text { margin: 0; padding: 14px 14px 6px; min-height: 5.6em; font: 700 13px/1.6 var(--mono); color: var(--muted); overflow-wrap: anywhere; }
+  #scene-typed { color: var(--text); }
+  .caret { display: inline-block; width: 2px; height: 1.1em; vertical-align: -2px; margin-left: 1px; background: var(--text); animation: blink 1s steps(1) infinite; }
+  .scene[data-state="paused"] .caret { background: var(--signal); }
+  @keyframes blink { 50% { opacity: 0; } }
+  .status { margin: 0; padding: 8px 14px 12px; display: flex; align-items: center; gap: 8px; font-size: 12px; color: var(--faint); }
+  .light { width: 7px; height: 7px; border-radius: 50%; background: var(--go); transition: background .3s; }
+  .scene[data-state="paused"] .light { background: var(--signal); }
+
+  .kb { position: absolute; z-index: 3; left: 12%; bottom: 0; width: 84%; padding: 10px; border-radius: 16px; background: var(--inset); border: 2px solid var(--line); box-shadow: 0 20px 50px #0005; transition: border-color .3s; }
+  .scene[data-state="paused"] .kb { border-color: var(--signal); }
+  .row { display: flex; gap: 5px; justify-content: center; margin-bottom: 5px; }
+  .row:nth-child(2) { padding-inline: 4%; }
+  .row:nth-child(3) { padding-inline: 12%; }
+  .row:last-child { margin: 0; }
+  .key { flex: 1; aspect-ratio: 1; max-width: 44px; display: grid; place-items: center; border-radius: 7px; background: var(--cap); border: 1px solid var(--cap-edge); border-bottom-width: 3px; font: 700 11px var(--mono); color: var(--cap-text); text-transform: uppercase; transition: transform .07s, background .12s, color .12s; }
+  .key.space { flex: none; width: 46%; max-width: none; aspect-ratio: auto; height: 22px; }
+  .key.down { transform: translateY(2px); border-bottom-width: 1px; background: var(--go); color: #08130d; }
+  .scene[data-state="paused"] .key.down { background: var(--cap-edge); color: var(--cap-text); }
+
+  .cursor { position: absolute; z-index: 5; left: 0; top: 0; opacity: 0; filter: drop-shadow(0 3px 4px #0006); transition: transform .9s cubic-bezier(.4, 0, .2, 1), opacity .3s; }
+  .cursor.shown { opacity: 1; }
+
+  @media (max-width: 520px) { .tag { font-size: 12px; } .key { font-size: 9px; border-radius: 5px; } .row { gap: 3px; } }
+</style>
+
+<script>
+  const scene = document.getElementById('scene')!;
+  const typedEl = document.getElementById('scene-typed')!;
+  const status = document.getElementById('scene-status')!;
+  const resume = document.getElementById('scene-resume')!;
+  const cursor = document.getElementById('scene-cursor')!;
+  const keys = new Map([...scene.querySelectorAll<HTMLElement>('.key')].map((k) => [k.dataset.key!, k]));
+  // What a hand resting on the right half of the keyboard presses, a few keys at a time.
+  const presses = ['jkl', 'hj', 'kl', 'uij', 'jkm', 'nm', 'hjk', 'iok', 'l', 'jk', ' ', 'hn', 'kl', 'ui', 'jkl'];
+  const TICK = 180, ON_TICKS = 20, PAUSED_TICKS = 22;
+  let tick = 0, step = 0, typed = '', ignored = 0, down: HTMLElement[] = [], timer = 0, visible = false;
+
+  const setState = (state: 'on' | 'paused') => {
+    scene.dataset.state = state;
+    if (state === 'paused') ignored = 0;
+    status.textContent = state === 'on' ? 'Your hand is typing this' : 'Paused · 0 keys ignored · the mouse still works';
+  };
+  const place = (x: number, y: number) => { cursor.style.transform = `translate(${x}px, ${y}px)`; };
+
+  function frame() {
+    down.forEach((k) => k.classList.remove('down'));
+    const chars = [...presses[step++ % presses.length]];
+    down = chars.map((c) => keys.get(c)!).filter(Boolean);
+    down.forEach((k) => k.classList.add('down'));
+    if (scene.dataset.state === 'on') {
+      typed = (typed + chars.join('')).slice(-46);
+      typedEl.textContent = typed;
+    } else {
+      ignored += chars.length;
+      status.textContent = `Paused · ${ignored} keys ignored · the mouse still works`;
+    }
+
+    tick++;
+    if (tick === ON_TICKS) setState('paused');
+    if (tick === ON_TICKS + PAUSED_TICKS - 7) {
+      // The pointer comes in from the corner and heads for Resume.
+      const s = scene.getBoundingClientRect(), r = resume.getBoundingClientRect();
+      cursor.style.transition = 'none';
+      place(s.width * 0.92, s.height * 0.62);
+      cursor.getBoundingClientRect();
+      cursor.style.transition = '';
+      cursor.classList.add('shown');
+      place(r.left - s.left + r.width / 2 - 4, r.top - s.top + r.height / 2 - 2);
+    }
+    if (tick === ON_TICKS + PAUSED_TICKS - 1) resume.classList.add('pressed');
+    if (tick === ON_TICKS + PAUSED_TICKS) {
+      resume.classList.remove('pressed');
+      setState('on');
+      cursor.classList.remove('shown');
+      typed = '';
+      typedEl.textContent = '';
+      tick = 0;
+    }
+  }
+
+  function run() {
+    const go = visible && !document.hidden;
+    if (go && !timer) timer = window.setInterval(frame, TICK);
+    if (!go && timer) { clearInterval(timer); timer = 0; }
+  }
+
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    typedEl.textContent = 'jkljkhjkl;';
+    setState('paused');
+    status.textContent = 'Paused · 23 keys ignored · the mouse still works';
+  } else {
+    new IntersectionObserver(([e]) => { visible = e.isIntersecting; run(); }).observe(scene);
+    document.addEventListener('visibilitychange', run);
+  }
+</script>

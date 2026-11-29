@@ -1,7 +1,6 @@
 name: Pages
 
-# Publishes site/ to GitHub Pages, together with the fonts, icon and demo GIFs it uses
-# from the rest of the repo, so they are not kept twice. Also publishes the apt
+# Builds the Astro site in site/ and publishes it to GitHub Pages. Also publishes the apt
 # repository at /apt, rebuilt every time from the .deb files on GitHub Releases: each
 # deploy replaces the whole site.
 on:
@@ -9,6 +8,9 @@ on:
     branches: [main]
     paths:
       - "site/**"
+      # The changelog and privacy pages are built from these.
+      - "CHANGELOG.md"
+      - "SECURITY.md"
       - "assets/fonts/**"
       - "assets/keyless.svg"
       - "docs/demo-*.gif"
@@ -41,14 +43,23 @@ jobs:
     steps:
       - uses: actions/checkout@v7
 
-      - name: Assemble site
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: site/package-lock.json
+
+      # The Astro site. Its build copies in the fonts, icon, demo GIFs and the screenshots
+      # that software centers load (site/scripts/assets.mjs), and reads the latest
+      # release for the download buttons.
+      - name: Build site
+        working-directory: site
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
         run: |
-          mkdir -p _site/fonts
-          cp -r site/. _site/
-          cp assets/fonts/*.ttf assets/fonts/OFL-*.txt _site/fonts/
-          cp assets/keyless.svg docs/demo-light.gif docs/demo-dark.gif _site/
-          # Software centers load these, see packaging/linux/*.metainfo.xml.
-          cp -r docs/screenshots _site/
+          npm ci
+          npm run build
+          mkdir -p ../_site && cp -r dist/. ../_site/
 
       # The repository is live once its public key is in the repo. From then on a deploy
       # without it would remove the repository, so a missing secret fails the run.

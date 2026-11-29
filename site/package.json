@@ -1,0 +1,16 @@
+{
+  "name": "keyless-site",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "node scripts/assets.mjs && astro dev",
+    "build": "node scripts/assets.mjs && astro build",
+    "preview": "astro preview"
+  },
+  "dependencies": {
+    "astro": "5.18.2"
+  },
+  "devDependencies": {
+    "@types/node": "22.20.5"
+  }
+}

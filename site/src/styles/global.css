@@ -1,0 +1,77 @@
+@font-face { font-family: "Space Grotesk"; font-weight: 400; font-display: swap; src: url("../../public/fonts/SpaceGrotesk-Regular.ttf"); }
+@font-face { font-family: "Space Grotesk"; font-weight: 500; font-display: swap; src: url("../../public/fonts/SpaceGrotesk-Medium.ttf"); }
+@font-face { font-family: "Space Grotesk"; font-weight: 700; font-display: swap; src: url("../../public/fonts/SpaceGrotesk-Bold.ttf"); }
+@font-face { font-family: "JetBrains Mono"; font-weight: 700; font-display: swap; src: url("../../public/fonts/JetBrainsMono-Bold.ttf"); }
+
+/* Colors match crates/keyless-app/ui/theme.slint. */
+:root {
+  --window: #eff0f1; --raised: #f7f7f8; --inset: #dcdee1;
+  --line: #d6d8db; --line-strong: #b9bcc1;
+  --text: #121212; --muted: #3d4046; --faint: #5d6066;
+  --invert: #121212; --on-invert: #eff0f1;
+  --signal: #ff4f12; --signal-text: #b83a08; --go: #18a058;
+  --cap: #f7f7f8; --cap-mod: #c9ccd0; --cap-edge: #b4b7bc; --cap-text: #2b2d31;
+  --sans: "Space Grotesk", system-ui, sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, monospace;
+  /* One page width for header, hero and sections, so their edges line up. */
+  --page: 1200px;
+  /* Hover motion: unhurried and eased, never springy. */
+  --ease: cubic-bezier(.22, .61, .36, 1);
+  --hover: .35s;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --window: #17181a; --raised: #202124; --inset: #101113;
+    --line: #2d2f33; --line-strong: #44474d;
+    --text: #eceef0; --muted: #c3c6cb; --faint: #9fa3a9;
+    --invert: #eceef0; --on-invert: #121212; --signal-text: #ff7340;
+    --cap: #2a2c30; --cap-mod: #383b40; --cap-edge: #4a4d53; --cap-text: #d7dade;
+    color-scheme: dark;
+  }
+}
+* { box-sizing: border-box; }
+/* `hidden` wins over any display set below (tabs, menus). */
+[hidden] { display: none !important; }
+html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+body { margin: 0; background: var(--window); color: var(--text); font-family: var(--sans); line-height: 1.5; }
+a { color: inherit; }
+img, iframe { max-width: 100%; display: block; }
+button { font: inherit; color: inherit; }
+:focus-visible { outline: 2px solid var(--text); outline-offset: 3px; }
+.wrap { width: min(var(--page), 100% - 32px); margin-inline: auto; }
+.mono { font-family: var(--mono); font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
+.icon { flex: none; }
+
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; padding: 13px 22px; border-radius: 12px; font-weight: 700; font-size: 16px; text-decoration: none; border: 1px solid var(--line-strong); background: transparent; cursor: pointer; white-space: nowrap; }
+.btn:hover { border-color: var(--text); }
+.btn.primary { background: var(--invert); color: var(--on-invert); border-color: var(--invert); }
+.btn.primary:hover { background: color-mix(in srgb, var(--invert) 85%, var(--window)); }
+.btn small { font-weight: 500; opacity: .7; font-size: 14px; }
+
+.skip { position: absolute; left: -999px; } .skip:focus { left: 16px; top: 12px; background: var(--raised); padding: 8px 12px; border-radius: 8px; z-index: 10; }
+
+section { padding: 96px 0 0; }
+h2 { font-size: clamp(28px, 3.6vw, 36px); line-height: 1.15; margin: 0 0 16px; letter-spacing: -.02em; }
+.label { font-size: 11px; color: var(--faint); margin-bottom: 12px; display: block; }
+
+/* Parts for one system only (html[data-os], set in layouts/Base.astro). Without
+   JavaScript there is no data-os, and the Windows parts show. */
+html:not([data-os="linux"]) .os-linux,
+html:not(:is([data-os="mac"], [data-os="other"])) .os-other,
+html:not([data-os="mobile"]) .os-mobile,
+html:not(:is([data-os="mac"], [data-os="other"], [data-os="mobile"])) .os-elsewhere,
+html:is([data-os="linux"], [data-os="mac"], [data-os="other"], [data-os="mobile"]) .os-windows { display: none !important; }
+
+/* Things that rise into place as they scroll into view (see layouts/Base.astro). */
+.reveal { opacity: 0; transform: translateY(18px); transition: opacity .6s ease, transform .6s cubic-bezier(.2, .8, .2, 1); transition-delay: var(--delay, 0s); }
+.reveal.in { opacity: 1; transform: none; }
+html:not(.js) .reveal { opacity: 1; transform: none; }
+
+.btn { transition: background var(--hover) var(--ease), border-color var(--hover) var(--ease), color var(--hover) var(--ease), transform var(--hover) var(--ease), box-shadow var(--hover) var(--ease); }
+.btn :is(.icon) { transition: transform var(--hover) var(--ease), color var(--hover) var(--ease); }
+.btn:hover { transform: translateY(-2px); box-shadow: 0 10px 24px #0002; }
+.btn:active { transform: translateY(0) scale(.98); transition-duration: .12s; }
+a { transition: color var(--hover) var(--ease), border-color var(--hover) var(--ease); }
+
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; } }

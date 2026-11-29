@@ -1,0 +1,28 @@
+---
+// A command with a Copy button (wired up in layouts/Base.astro). Lines are kept short in
+// release.ts; on narrow screens they wrap instead of scrolling, and Copy still copies
+// the exact text.
+import Icon from './Icon.astro';
+interface Props { text: string }
+const { text } = Astro.props;
+---
+<div class="code">
+  <pre><code>{text}</code></pre>
+  <button type="button" class="copy" data-copy aria-label="Copy the command">
+    <Icon name="copy" size={15} /><Icon name="check" size={15} /><span class="copy-label">Copy</span>
+  </button>
+</div>
+
+<style>
+  .code { position: relative; border-radius: 12px; background: var(--inset); border: 1px solid var(--line); transition: border-color var(--hover) var(--ease); }
+  .code:hover { border-color: var(--line-strong); }
+  pre { margin: 0; padding: 14px 92px 14px 16px; white-space: pre-wrap; overflow-wrap: anywhere; font: 700 13px/1.7 var(--mono); color: var(--text); }
+  .copy { position: absolute; top: 8px; right: 8px; display: inline-flex; align-items: center; gap: 6px; padding: 6px 10px; border-radius: 8px; border: 1px solid var(--line-strong); background: var(--raised); color: var(--muted); font-size: 13px; font-weight: 500; cursor: pointer; transition: color var(--hover) var(--ease), border-color var(--hover) var(--ease), transform var(--hover) var(--ease); }
+  .copy:hover { color: var(--text); border-color: var(--text); }
+  .copy:active { transform: scale(.94); }
+  .copy :global(.icon-check) { display: none; }
+  .copy:global(.done) { color: var(--go); border-color: var(--go); }
+  .copy:global(.done) :global(.icon-check) { display: block; animation: pop .3s cubic-bezier(.3, 1.6, .5, 1); }
+  .copy:global(.done) :global(.icon-copy) { display: none; }
+  @keyframes pop { from { transform: scale(.3); } }
+</style>

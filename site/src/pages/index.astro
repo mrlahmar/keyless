@@ -1,0 +1,31 @@
+---
+import Base from '../layouts/Base.astro';
+import Download from '../components/Download.astro';
+import HeroScene from '../components/HeroScene.astro';
+import Sections from '../components/Sections.astro';
+---
+<Base>
+  <div class="hero" id="download">
+    <div class="copy">
+      <span class="chip mono reveal"><i></i>Free · open source · no account</span>
+      <h1 class="reveal" style="--delay: .05s">Pause your keyboard. <em>Keep your mouse.</em></h1>
+      <p class="reveal" style="--delay: .1s">Rest a hand on the keys, wipe them, or let the cat nap on them. Nothing gets typed until you say so, and the mouse never clocks out.</p>
+      <div class="reveal" style="--delay: .15s"><Download align="start" /></div>
+    </div>
+    <div class="reveal" style="--delay: .2s"><HeroScene /></div>
+  </div>
+  <Sections />
+</Base>
+
+<style>
+  .hero { width: min(var(--page), 100% - 32px); margin-inline: auto; display: grid; grid-template-columns: 1.05fr 1fr; gap: 56px; align-items: center; padding: 56px 0 24px; }
+  .chip { display: inline-flex; align-items: center; gap: 8px; padding: 6px 12px; border-radius: 999px; border: 1px solid var(--line-strong); font-size: 11px; color: var(--muted); }
+  .chip i { width: 7px; height: 7px; border-radius: 50%; background: var(--go); animation: breathe 2.4s ease-in-out infinite; }
+  @keyframes breathe { 50% { transform: scale(1.5); opacity: .6; } }
+  h1 { font-size: clamp(40px, 5.2vw, 64px); line-height: 1.03; letter-spacing: -.03em; margin: 20px 0 18px; }
+  h1 em { font-style: normal; color: var(--signal-text); display: block; }
+  .copy > p { font-size: 19px; color: var(--muted); margin: 0 0 32px; max-width: 29em; }
+  @media (max-width: 960px) {
+    .hero { grid-template-columns: 1fr; gap: 48px; padding-top: 32px; }
+  }
+</style>

@@ -17,8 +17,10 @@ macOS comes later, so keep OS code out of the core and UI.
   everything that ships into `dist/`. On Linux, `scripts/package-linux.sh` builds the
   `.deb` and AppImage from `packaging/linux/`; `scripts/build-apt-repo.sh` builds the apt
   repository that the Pages workflow publishes. See `docs/LINUX.md`.
-- `site/index.html`: the project website, one page, no framework. `.github/workflows/pages.yml`
-  publishes it to GitHub Pages with the fonts, icon and demo GIFs copied in from the repo.
+- `site/`: the project website, an Astro static site (`npm run dev`, `npm run build` in
+  `site/`). The build copies the fonts, icon, demo GIFs and screenshots in from the repo
+  and reads the latest release for the download buttons. `.github/workflows/pages.yml`
+  builds it and publishes it to GitHub Pages, with the apt repository in `/apt`.
 
 See `docs/ARCHITECTURE.md` for how blocking works.
 
