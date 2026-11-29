@@ -5,6 +5,8 @@ and versions follow [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+## [0.3.0] - 2026-11-29
+
 ### Added
 
 - Check for updates, on the About page. Keyless asks GitHub for the latest version only
@@ -70,7 +72,8 @@ and versions follow [Semantic Versioning](https://semver.org/).
 - Per-user installer and portable build.
 - A BETA tag and "(beta)" in the window title while the version is 0.x.
 
-[Unreleased]: https://github.com/mrlahmar/keyless/compare/v0.2.1...HEAD
+[Unreleased]: https://github.com/mrlahmar/keyless/compare/v0.3.0...HEAD
+[0.3.0]: https://github.com/mrlahmar/keyless/compare/v0.2.1...v0.3.0
 [0.2.1]: https://github.com/mrlahmar/keyless/compare/v0.2.0...v0.2.1
 [0.2.0]: https://github.com/mrlahmar/keyless/compare/v0.1.0...v0.2.0
 [0.1.0]: https://github.com/mrlahmar/keyless/releases/tag/v0.1.0
