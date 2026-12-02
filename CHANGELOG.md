@@ -5,6 +5,12 @@ and versions follow [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+### Fixed
+
+- Linux: on Debian and distros built on it, such as Kali and Parrot, Keyless could fail
+  with "no access to /dev/uinput" right after installing the `.deb`. The package now
+  loads the `uinput` kernel module when installed and at every boot.
+
 ## [0.3.0] - 2026-11-29
 
 ### Added

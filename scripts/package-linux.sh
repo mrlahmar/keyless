@@ -38,6 +38,9 @@ mkdir -p "$usr/bin" && ln -s ../lib/keyless/keyless "$usr/bin/keyless"
 install -Dm644 packaging/linux/keyless.desktop -t "$usr/share/applications/"
 install -Dm644 assets/keyless.svg -t "$usr/share/icons/hicolor/scalable/apps/"
 install -Dm644 packaging/linux/70-keyless.rules -t "$usr/lib/udev/rules.d/"
+# Debian and its derivatives build uinput as a module that nothing loads at boot. Without
+# it, /dev/uinput stays root-only. Ubuntu builds it in, where this does nothing.
+mkdir -p "$usr/lib/modules-load.d" && echo uinput > "$usr/lib/modules-load.d/keyless.conf"
 
 # AppStream metadata for software centers, with one <release> per version in CHANGELOG.md.
 metainfo="$usr/share/metainfo/io.github.mrlahmar.Keyless.metainfo.xml"
@@ -89,8 +92,10 @@ EOF
 cat > "$deb/DEBIAN/postinst" <<'EOF'
 #!/bin/sh
 set -e
-# Give the user at the screen access to keyboards and /dev/uinput right away.
+# Give the user at the screen access to keyboards and /dev/uinput right away. Load uinput
+# first: the rule applies to /dev/uinput only once the module is loaded.
 if [ "$1" = configure ] && command -v udevadm >/dev/null; then
+    modprobe uinput 2>/dev/null || true
     udevadm control --reload-rules || true
     udevadm trigger --subsystem-match=input --subsystem-match=misc || true
 fi
@@ -128,7 +133,7 @@ if [ -n "${APPIMAGETOOL:-}" ]; then
     app="$stage/Keyless.AppDir"
     mkdir -p "$app"
     cp -a "$usr" "$app/"
-    rm -rf "$app/usr/lib/udev" "$app/usr/share/keyrings"
+    rm -rf "$app/usr/lib/udev" "$app/usr/lib/modules-load.d" "$app/usr/share/keyrings"
     install -Dm644 packaging/linux/70-keyless.rules -t "$app/usr/share/keyless/"
     ln -s usr/lib/keyless/keyless "$app/AppRun"
     cp packaging/linux/keyless.desktop assets/keyless.svg "$app/"

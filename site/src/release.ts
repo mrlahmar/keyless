@@ -59,6 +59,8 @@ export const aptInstall = 'sudo apt update && sudo apt install keyless';
 export const debInstall = `sudo apt install ./${files.deb.name}`;
 export const udevRule = `sudo wget -qO /etc/udev/rules.d/70-keyless.rules \\
   ${repoUrl}/raw/main/packaging/linux/70-keyless.rules
+echo uinput | sudo tee /etc/modules-load.d/keyless.conf >/dev/null
+sudo modprobe uinput
 sudo udevadm control --reload-rules
 sudo udevadm trigger --subsystem-match=input --subsystem-match=misc`;
 export const appimageRun = `chmod +x ${files.appimage.name}

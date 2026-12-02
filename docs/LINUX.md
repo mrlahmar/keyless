@@ -41,10 +41,14 @@ Keyless reads keyboards in `/dev/input` and passes allowed keys on through a vir
 keyboard (`/dev/uinput`). By default only root can open these. The `.deb` installs
 [`70-keyless.rules`](../packaging/linux/70-keyless.rules), which gives the user at the
 screen access while they are at the screen, the same way systemd handles game
-controllers. For the AppImage, or a build from source, install it once:
+controllers. It also loads the `uinput` kernel module at boot, which Debian and its
+derivatives (Kali, Parrot and others) don't load by default. For the AppImage, or a build
+from source, set both up once:
 
 ```sh
 sudo install -m644 packaging/linux/70-keyless.rules /etc/udev/rules.d/
+echo uinput | sudo tee /etc/modules-load.d/keyless.conf >/dev/null
+sudo modprobe uinput
 sudo udevadm control --reload-rules
 sudo udevadm trigger --subsystem-match=input --subsystem-match=misc
 ```
