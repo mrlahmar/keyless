@@ -13,7 +13,7 @@ keyless-core.workspace = true
 raw-window-handle = "0.6"
 
 [target.'cfg(windows)'.dependencies.windows]
-version = "0.62"
+version = "0.101"
 features = [
     "Win32_Foundation",
     "Win32_Graphics_Dwm",
